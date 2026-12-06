@@ -31,6 +31,7 @@ export class InstrumentUI {
     this.triCtx = this.triCanvas.getContext('2d');
     this.reticleX = 260;
     this.reticleY = 200;
+    this.telPointerDownPos = null;
     this.currentSession = null;
 
     // Astrolabe state
@@ -63,18 +64,44 @@ export class InstrumentUI {
       this.onExitInstrument?.();
     });
 
-    // Telescope mouse aiming & star bearing recording
-    this.telCanvas.addEventListener('mousemove', (e) => {
-      const rect = this.telCanvas.getBoundingClientRect();
-      this.reticleX = ((e.clientX - rect.left) / rect.width) * this.telCanvas.width;
-      this.reticleY = ((e.clientY - rect.top) / rect.height) * this.telCanvas.height;
+    // Telescope mouse + touch aiming & star bearing recording
+    this.telCanvas.addEventListener('pointermove', (e) => {
+      this._updateTelReticle(e);
     });
-    this.telCanvas.addEventListener('mousedown', () => {
+    this.telCanvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      this._updateTelReticle(e);
+      if (e.pointerType === 'mouse') {
+        this._attemptRecordStar();
+      } else {
+        this.telPointerDownPos = { x: this.reticleX, y: this.reticleY };
+        try {
+          this.telCanvas.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore capture errors
+        }
+      }
+    });
+    this.telCanvas.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'mouse' || !this.telPointerDownPos) return;
+      this._updateTelReticle(e);
+      const moved = dist(this.telPointerDownPos.x, this.telPointerDownPos.y, this.reticleX, this.reticleY);
+      this.telPointerDownPos = null;
+      if (moved < 18) {
+        this._attemptRecordStar();
+      }
+    });
+    this.telCanvas.addEventListener('pointercancel', () => {
+      this.telPointerDownPos = null;
+    });
+
+    document.getElementById('btn-tel-record')?.addEventListener('click', () => {
       this._attemptRecordStar();
     });
 
-    // Astrolabe canvas ring selection & drag
-    this.astroCanvas.addEventListener('mousedown', (e) => {
+    // Astrolabe canvas ring selection & drag (mouse + touch)
+    this.astroCanvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
       if (!this.currentSession) return;
       const astrolabe = this.currentSession.activeAstrolabe;
       const { x, y } = this._getAstroMouse(e);
@@ -90,24 +117,31 @@ export class InstrumentUI {
           bestIdx = idx;
         }
       });
-      if (bestDiff < 24) {
+      if (bestDiff < 28) {
         astrolabe.activeRingIndex = bestIdx;
         this.draggingRing = true;
+        try {
+          this.astroCanvas.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore capture errors
+        }
         this._dragAstroTo(x, y);
         this._refreshAstrolabeControls();
       }
     });
 
-    this.astroCanvas.addEventListener('mousemove', (e) => {
+    this.astroCanvas.addEventListener('pointermove', (e) => {
       if (!this.draggingRing || !this.currentSession) return;
       const { x, y } = this._getAstroMouse(e);
       this._dragAstroTo(x, y);
       this._refreshAstrolabeControls();
     });
 
-    window.addEventListener('mouseup', () => {
+    const stopAstroDrag = () => {
       this.draggingRing = false;
-    });
+    };
+    window.addEventListener('pointerup', stopAstroDrag);
+    window.addEventListener('pointercancel', stopAstroDrag);
 
     document.getElementById('btn-astro-engage').addEventListener('click', () => {
       if (!this.currentSession) return;
@@ -159,8 +193,16 @@ export class InstrumentUI {
     });
   }
 
+  _updateTelReticle(e) {
+    const rect = this.telCanvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    this.reticleX = ((e.clientX - rect.left) / rect.width) * this.telCanvas.width;
+    this.reticleY = ((e.clientY - rect.top) / rect.height) * this.telCanvas.height;
+  }
+
   _getAstroMouse(e) {
     const rect = this.astroCanvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return { x: 230, y: 210 };
     return {
       x: ((e.clientX - rect.left) / rect.width) * this.astroCanvas.width,
       y: ((e.clientY - rect.top) / rect.height) * this.astroCanvas.height,

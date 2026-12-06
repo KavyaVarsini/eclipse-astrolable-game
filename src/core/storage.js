@@ -14,6 +14,7 @@ const DEFAULT_SAVE = {
     sfx: 0.85,
     muted: false,
   },
+  touchControls: 'auto',
   completedAll: false,
 };
 

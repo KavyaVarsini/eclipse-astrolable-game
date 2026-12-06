@@ -18,6 +18,7 @@ import { renderWorld } from './render/worldRenderer.js';
 import { updateHud } from './ui/hud.js';
 import { MenuBackground } from './ui/menuBg.js';
 import { InstrumentUI } from './ui/modals.js';
+import { TouchControls } from './ui/touchControls.js';
 
 const canvas = document.getElementById('game-canvas');
 const ctx = canvas.getContext('2d');
@@ -26,6 +27,8 @@ const menuBg = new MenuBackground(document.getElementById('menu-bg-canvas'));
 let save = loadSaveData();
 const audio = new AudioEngine(save.audio);
 const input = new InputManager(canvas);
+const touchControls = new TouchControls(input);
+touchControls.setMode(save.touchControls || 'auto');
 
 let session = null;
 let currentLevelId = 1;
@@ -145,6 +148,7 @@ function syncSettingsControls() {
   document.getElementById('vol-sfx').value = sf;
   document.getElementById('val-sfx').textContent = `${sf}%`;
   document.getElementById('chk-mute').checked = audio.settings.muted;
+  document.getElementById('sel-touch-controls').value = save.touchControls || 'auto';
 }
 
 function persistAudioSettings() {
@@ -200,6 +204,11 @@ document.getElementById('vol-sfx').addEventListener('input', (e) => {
 document.getElementById('chk-mute').addEventListener('change', (e) => {
   audio.setSettings({ muted: e.target.checked });
   persistAudioSettings();
+});
+document.getElementById('sel-touch-controls').addEventListener('change', (e) => {
+  save.touchControls = e.target.value;
+  touchControls.setMode(save.touchControls);
+  persistSaveData(save);
 });
 
 // HUD & Pause actions
@@ -321,8 +330,11 @@ function frame(now) {
     session.update(dt, input);
     renderGameplay();
     updateHud(session, audio);
+    touchControls.update(session);
     instrumentUI.syncWithSession(session);
     handleSessionModals();
+  } else {
+    touchControls.update(null);
   }
 
   input.endFrame();

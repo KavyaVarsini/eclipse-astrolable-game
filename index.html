@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>G1721 – Eclipse Astrolabe</title>
   <link rel="stylesheet" href="styles/main.css" />
 </head>
@@ -46,8 +46,36 @@
         </div>
       </div>
 
-      <div id="hud-tutorial" class="hud-tutorial hidden"></div>
-      <div id="hud-toast" class="hud-toast hidden"></div>
+      <div class="hud-bottom">
+        <div id="hud-toast" class="hud-toast hidden"></div>
+        <div id="hud-tutorial" class="hud-tutorial hidden"></div>
+
+        <!-- Mobile / Touch On-Screen Controls -->
+        <div id="touch-controls" class="touch-controls hidden" aria-label="Touch Controls">
+          <div class="touch-dpad" aria-label="Movement Controls">
+            <button class="touch-btn touch-up" data-code="KeyW" type="button" aria-label="Climb Up">▲</button>
+            <button class="touch-btn touch-left" data-code="KeyA" type="button" aria-label="Move Left">◀</button>
+            <button class="touch-btn touch-down" data-code="KeyS" type="button" aria-label="Climb Down">▼</button>
+            <button class="touch-btn touch-right" data-code="KeyD" type="button" aria-label="Move Right">▶</button>
+          </div>
+
+          <div class="touch-actions" aria-label="Action Controls">
+            <div class="touch-rotate-row">
+              <button id="touch-btn-q" class="touch-btn touch-mini" data-code="KeyQ" type="button" aria-label="Rotate Left">↺ Q</button>
+              <button id="touch-btn-r" class="touch-btn touch-mini" data-code="KeyR" type="button" aria-label="Rotate Right">↻ R</button>
+            </div>
+            <div class="touch-primary-row">
+              <button id="touch-btn-interact" class="touch-btn touch-action" data-code="KeyE" type="button" aria-label="Interact">
+                <span class="touch-key-badge">E</span>
+                <span id="touch-interact-label" class="touch-sub-label">Act</span>
+              </button>
+              <button id="touch-btn-jump" class="touch-btn touch-jump" data-code="Space" type="button" aria-label="Jump">
+                <span class="touch-key-badge">JUMP</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </header>
 
     <!-- Main Menu Screen -->
@@ -118,6 +146,7 @@
             <li><strong>E:</strong> Operate Telescope, Astrolabe, or Control Beacon</li>
             <li><strong>Q / R or Mouse:</strong> Rotate Optical Mirrors &amp; Astrolabe Rings</li>
             <li><strong>Esc:</strong> Exit instrument view or Pause</li>
+            <li><strong>Mobile / Touch:</strong> Use the on-screen D-Pad, Jump, Interact (E), and Q/R buttons; tap or drag inside Telescope &amp; Astrolabe views.</li>
           </ul>
         </div>
         <div class="manual-block">
@@ -158,6 +187,15 @@
           <input id="chk-mute" type="checkbox" />
           <span>Mute All Audio</span>
         </label>
+        <label class="setting-row">
+          <span>Touch Controls</span>
+          <select id="sel-touch-controls" class="setting-select">
+            <option value="auto">Auto (Mobile / Narrow)</option>
+            <option value="on">Always On</option>
+            <option value="off">Off</option>
+          </select>
+          <span></span>
+        </label>
       </div>
     </dialog>
 
@@ -190,7 +228,10 @@
       <div class="instrument-split">
         <div class="instrument-canvas-wrap">
           <canvas id="telescope-canvas" width="520" height="400"></canvas>
-          <div class="instrument-footer-note">Move Mouse to aim reticle · Click or press Space/E on a star to record bearing</div>
+          <div class="instrument-touch-bar">
+            <button id="btn-tel-record" class="btn btn-primary btn-compact" type="button">Record Bearing (Space / Tap)</button>
+          </div>
+          <div class="instrument-footer-note">Aim reticle with Mouse or Touch drag · Tap, Click, or press Space/E on a star to record bearing</div>
         </div>
         <div class="instrument-side">
           <h3>Star-Bearing Triangulation</h3>

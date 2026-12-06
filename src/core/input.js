@@ -1,11 +1,12 @@
 /**
- * Unified Keyboard + Mouse input handler with per-frame "justPressed" tracking.
+ * Unified Keyboard + Mouse + Touch/Virtual input handler with per-frame "justPressed" tracking.
  */
 
 export class InputManager {
   constructor(canvas) {
     this.canvas = canvas;
     this.keysDown = new Set();
+    this.virtualDown = new Set();
     this.justPressed = new Set();
     this.mouse = {
       screenX: 0,
@@ -23,7 +24,7 @@ export class InputManager {
           e.preventDefault();
         }
       }
-      if (!this.keysDown.has(code)) {
+      if (!this.keysDown.has(code) && !this.virtualDown.has(code)) {
         this.justPressed.add(code);
       }
       this.keysDown.add(code);
@@ -35,23 +36,24 @@ export class InputManager {
 
     this._onBlur = () => {
       this.keysDown.clear();
+      this.virtualDown.clear();
       this.justPressed.clear();
       this.mouse.down = false;
     };
 
-    this._onMouseMove = (e) => {
+    this._onPointerMove = (e) => {
       this._updateMouseCoords(e);
     };
 
-    this._onMouseDown = (e) => {
+    this._onPointerDown = (e) => {
       this._updateMouseCoords(e);
-      if (e.button === 0) {
+      if (e.button === 0 || e.pointerType !== 'mouse') {
         this.mouse.down = true;
         this.mouse.justClicked = true;
       }
     };
 
-    this._onMouseUp = () => {
+    this._onPointerUp = () => {
       this.mouse.down = false;
     };
 
@@ -59,10 +61,26 @@ export class InputManager {
     window.addEventListener('keyup', this._onKeyUp);
     window.addEventListener('blur', this._onBlur);
     if (canvas) {
-      canvas.addEventListener('mousemove', this._onMouseMove);
-      canvas.addEventListener('mousedown', this._onMouseDown);
-      window.addEventListener('mouseup', this._onMouseUp);
+      canvas.addEventListener('pointermove', this._onPointerMove);
+      canvas.addEventListener('pointerdown', this._onPointerDown);
+      window.addEventListener('pointerup', this._onPointerUp);
+      window.addEventListener('pointercancel', this._onPointerUp);
     }
+  }
+
+  setVirtualKey(code, pressed) {
+    if (pressed) {
+      if (!this.keysDown.has(code) && !this.virtualDown.has(code)) {
+        this.justPressed.add(code);
+      }
+      this.virtualDown.add(code);
+    } else {
+      this.virtualDown.delete(code);
+    }
+  }
+
+  clearVirtualKeys() {
+    this.virtualDown.clear();
   }
 
   _updateMouseCoords(e) {
@@ -77,7 +95,7 @@ export class InputManager {
 
   isDown(codes) {
     for (const c of codes) {
-      if (this.keysDown.has(c)) return true;
+      if (this.keysDown.has(c) || this.virtualDown.has(c)) return true;
     }
     return false;
   }
@@ -99,9 +117,10 @@ export class InputManager {
     window.removeEventListener('keyup', this._onKeyUp);
     window.removeEventListener('blur', this._onBlur);
     if (this.canvas) {
-      this.canvas.removeEventListener('mousemove', this._onMouseMove);
-      this.canvas.removeEventListener('mousedown', this._onMouseDown);
+      this.canvas.removeEventListener('pointermove', this._onPointerMove);
+      this.canvas.removeEventListener('pointerdown', this._onPointerDown);
     }
-    window.removeEventListener('mouseup', this._onMouseUp);
+    window.removeEventListener('pointerup', this._onPointerUp);
+    window.removeEventListener('pointercancel', this._onPointerUp);
   }
 }
