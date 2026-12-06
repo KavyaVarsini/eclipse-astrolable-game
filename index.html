@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1721 – Eclipse Astrolabe</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Main Gameplay Viewport -->
+    <canvas id="game-canvas" width="1280" height="720" aria-label="G1721 Eclipse Astrolabe Game Canvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <header id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-card hud-level-group">
+          <div class="hud-label">OBSERVATORY</div>
+          <div id="hud-level-name" class="hud-value">Level 1</div>
+          <div id="hud-objective" class="hud-objective">Explore the observatory</div>
+        </div>
+
+        <div class="hud-card hud-dawn-group">
+          <div class="hud-row">
+            <span class="hud-label">DAWN COUNTDOWN</span>
+            <span id="hud-dawn-time" class="hud-timer">04:00</span>
+          </div>
+          <div class="dawn-bar-track">
+            <div id="hud-dawn-fill" class="dawn-bar-fill"></div>
+          </div>
+          <div id="hud-shadow-pill" class="shadow-pill clear">SHADOW: CLEAR</div>
+        </div>
+
+        <div class="hud-card hud-progress-group">
+          <div class="hud-stat"><span>Charts</span><strong id="hud-charts">0/3</strong></div>
+          <div class="hud-stat"><span>Bearings</span><strong id="hud-bearings">0/3</strong></div>
+          <div class="hud-stat"><span>Optics</span><strong id="hud-optics">0/1</strong></div>
+          <div class="hud-stat"><span>Astrolabe</span><strong id="hud-astrolabe">Locked</strong></div>
+          <div class="hud-stat"><span>Checkpoint</span><strong id="hud-checkpoint">1/2</strong></div>
+          <div class="hud-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-hud-mute" class="icon-btn" type="button" title="Toggle Sound">🔊</button>
+          <button id="btn-hud-pause" class="icon-btn" type="button" title="Pause (Esc)">⏸</button>
+        </div>
+      </div>
+
+      <div id="hud-tutorial" class="hud-tutorial hidden"></div>
+      <div id="hud-toast" class="hud-toast hidden"></div>
+    </header>
+
+    <!-- Main Menu Screen -->
+    <section id="menu-screen" class="screen-overlay">
+      <canvas id="menu-bg-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+      <div class="menu-content">
+        <div class="emblem-wrap" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="astrolabe-emblem">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#f2c15a" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <circle cx="60" cy="60" r="38" fill="none" stroke="#38e8ff" stroke-width="2"/>
+            <circle cx="60" cy="60" r="22" fill="#090c1f" stroke="#ff8c3a" stroke-width="2.2"/>
+            <circle cx="60" cy="60" r="7" fill="#f2c15a"/>
+            <line x1="60" y1="4" x2="60" y2="116" stroke="rgba(226,234,252,0.35)" stroke-width="1"/>
+            <line x1="4" y1="60" x2="116" y2="60" stroke="rgba(226,234,252,0.35)" stroke-width="1"/>
+          </svg>
+        </div>
+        <p class="eyebrow">CELESTIAL EXPLORATION &amp; ASTRONOMICAL PUZZLE</p>
+        <h1 class="game-title">G1721 – ECLIPSE ASTROLABE</h1>
+        <p class="game-tagline">
+          Triangulate ancient star bearings, redirect moonlight through optical mirrors, outmaneuver solar umbras, and restore all four observatories before sunrise.
+        </p>
+        <div class="menu-buttons">
+          <button id="btn-play" class="btn btn-primary" type="button">Begin Expedition</button>
+          <button id="btn-levels" class="btn btn-secondary" type="button">Select Observatory</button>
+          <button id="btn-how" class="btn btn-secondary" type="button">How to Play</button>
+          <button id="btn-settings" class="btn btn-secondary" type="button">Audio &amp; Settings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Introduction Screen -->
+    <section id="intro-screen" class="screen-overlay hidden">
+      <div class="panel-card intro-card">
+        <div id="intro-badge" class="badge">EASY</div>
+        <p id="intro-subtitle" class="eyebrow"></p>
+        <h2 id="intro-title"></h2>
+        <p id="intro-desc" class="body-copy"></p>
+        <div id="intro-objectives" class="objective-list"></div>
+        <div class="row-actions">
+          <button id="btn-intro-back" class="btn btn-ghost" type="button">Back</button>
+          <button id="btn-intro-start" class="btn btn-primary" type="button">Enter Observatory</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Select Modal -->
+    <dialog id="dialog-levels" class="celestial-dialog">
+      <div class="dialog-header">
+        <h2>Select Observatory</h2>
+        <button class="close-x" data-close="dialog-levels" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
+    </dialog>
+
+    <!-- How To Play Modal -->
+    <dialog id="dialog-how" class="celestial-dialog">
+      <div class="dialog-header">
+        <h2>Celestial Cartographer's Manual</h2>
+        <button class="close-x" data-close="dialog-how" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="manual-grid">
+        <div class="manual-block">
+          <h3>Controls</h3>
+          <ul>
+            <li><strong>A / D or Left / Right:</strong> Move across balconies</li>
+            <li><strong>Space:</strong> Jump (press near edges for crisp leaps)</li>
+            <li><strong>W / S or Up / Down:</strong> Climb celestial ladders</li>
+            <li><strong>E:</strong> Operate Telescope, Astrolabe, or Control Beacon</li>
+            <li><strong>Q / R or Mouse:</strong> Rotate Optical Mirrors &amp; Astrolabe Rings</li>
+            <li><strong>Esc:</strong> Exit instrument view or Pause</li>
+          </ul>
+        </div>
+        <div class="manual-block">
+          <h3>Astronomical Instruments</h3>
+          <ul>
+            <li><strong>Telescopes:</strong> Aim with Mouse across the sky dome and click (or press Space) on target stars to record bearing rays.</li>
+            <li><strong>Triangulation:</strong> 3 intersecting bearing rays lock the hidden celestial coordinates on the star chart.</li>
+            <li><strong>Optical Mirrors:</strong> Bounce spectral beams into crystal apertures to unlock mechanisms.</li>
+            <li><strong>Hazards:</strong> Crumbling tiles collapse <strong>2.0 seconds</strong> after stepping on them. Watch for amber warnings before Solar Umbras strike!</li>
+          </ul>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Settings Modal -->
+    <dialog id="dialog-settings" class="celestial-dialog">
+      <div class="dialog-header">
+        <h2>Audio &amp; Observatory Settings</h2>
+        <button class="close-x" data-close="dialog-settings" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="settings-list">
+        <label class="setting-row">
+          <span>Master Volume</span>
+          <input id="vol-master" type="range" min="0" max="100" value="75" />
+          <span id="val-master">75%</span>
+        </label>
+        <label class="setting-row">
+          <span>Celestial Music</span>
+          <input id="vol-music" type="range" min="0" max="100" value="55" />
+          <span id="val-music">55%</span>
+        </label>
+        <label class="setting-row">
+          <span>Instrument &amp; World SFX</span>
+          <input id="vol-sfx" type="range" min="0" max="100" value="85" />
+          <span id="val-sfx">85%</span>
+        </label>
+        <label class="setting-toggle">
+          <input id="chk-mute" type="checkbox" />
+          <span>Mute All Audio</span>
+        </label>
+      </div>
+    </dialog>
+
+    <!-- Pause Modal -->
+    <dialog id="dialog-pause" class="celestial-dialog small-dialog">
+      <div class="dialog-header">
+        <h2>Observatory Paused</h2>
+      </div>
+      <div class="stack-buttons">
+        <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+        <button id="btn-restart" class="btn btn-secondary" type="button">Restart Level</button>
+        <button id="btn-pause-how" class="btn btn-secondary" type="button">How to Play</button>
+        <button id="btn-pause-settings" class="btn btn-secondary" type="button">Audio Settings</button>
+        <button id="btn-pause-menu" class="btn btn-ghost" type="button">Main Menu</button>
+      </div>
+    </dialog>
+
+    <!-- Telescope Observation Interface -->
+    <dialog id="dialog-telescope" class="celestial-dialog wide-dialog">
+      <div class="dialog-header">
+        <div>
+          <h2 id="tel-title">Telescope Eyepiece</h2>
+          <p id="tel-hint" class="muted-sub"></p>
+        </div>
+        <div class="row-actions">
+          <span id="tel-shadow-alert" class="shadow-pill clear">SKY CLEAR</span>
+          <button id="btn-tel-close" class="btn btn-ghost" type="button">Exit (Esc)</button>
+        </div>
+      </div>
+      <div class="instrument-split">
+        <div class="instrument-canvas-wrap">
+          <canvas id="telescope-canvas" width="520" height="400"></canvas>
+          <div class="instrument-footer-note">Move Mouse to aim reticle · Click or press Space/E on a star to record bearing</div>
+        </div>
+        <div class="instrument-side">
+          <h3>Star-Bearing Triangulation</h3>
+          <canvas id="triangulation-canvas" width="280" height="220"></canvas>
+          <div id="tel-readout" class="readout-box">Azimuth: 000°</div>
+          <div id="tel-recorded-list" class="recorded-list"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Eclipse Astrolabe Console -->
+    <dialog id="dialog-astrolabe" class="celestial-dialog wide-dialog">
+      <div class="dialog-header">
+        <div>
+          <h2 id="astro-title">Eclipse Astrolabe</h2>
+          <p id="astro-stage-label" class="muted-sub"></p>
+        </div>
+        <button id="btn-astro-close" class="btn btn-ghost" type="button">Exit (Esc)</button>
+      </div>
+      <div class="instrument-split">
+        <div class="instrument-canvas-wrap">
+          <canvas id="astrolabe-canvas" width="460" height="420"></canvas>
+          <div class="instrument-footer-note">Click/Drag rings or select ring (1-4) and rotate with Q / R</div>
+        </div>
+        <div class="instrument-side">
+          <h3>Celestial Calibration</h3>
+          <div id="astro-coord-box" class="readout-box"></div>
+          <div id="astro-rings-controls" class="ring-controls"></div>
+          <div id="astro-prereq-status" class="prereq-status"></div>
+          <button id="btn-astro-engage" class="btn btn-primary full-width" type="button">Engage Alignment</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Level Complete Modal -->
+    <dialog id="dialog-complete" class="celestial-dialog small-dialog">
+      <div class="dialog-header">
+        <h2 id="complete-title">Observatory Restored!</h2>
+      </div>
+      <div id="complete-stars" class="stars-display">★★★</div>
+      <div id="complete-summary" class="summary-stats"></div>
+      <div class="stack-buttons">
+        <button id="btn-next-level" class="btn btn-primary" type="button">Next Observatory</button>
+        <button id="btn-complete-replay" class="btn btn-secondary" type="button">Replay Level</button>
+        <button id="btn-complete-menu" class="btn btn-ghost" type="button">Main Menu</button>
+      </div>
+    </dialog>
+
+    <!-- Game Over Modal -->
+    <dialog id="dialog-gameover" class="celestial-dialog small-dialog">
+      <div class="dialog-header">
+        <h2>Dawn Has Broken</h2>
+      </div>
+      <p class="body-copy">Sunrise erased the remaining celestial signals before the observatory could be restored.</p>
+      <div class="stack-buttons">
+        <button id="btn-retry" class="btn btn-primary" type="button">Retry Observatory</button>
+        <button id="btn-gameover-menu" class="btn btn-ghost" type="button">Main Menu</button>
+      </div>
+    </dialog>
+
+    <!-- Final Victory Modal -->
+    <dialog id="dialog-victory" class="celestial-dialog small-dialog">
+      <div class="dialog-header">
+        <h2>The Eclipse Astrolabe Lives Again!</h2>
+      </div>
+      <div id="victory-stars" class="stars-display">★★★</div>
+      <p class="body-copy">
+        All four ancient observatories shine across the heavens, weaving a luminous celestial constellation above the cloud sea.
+      </p>
+      <div id="victory-summary" class="summary-stats"></div>
+      <div class="stack-buttons">
+        <button id="btn-victory-replay" class="btn btn-primary" type="button">Play Again from Act I</button>
+        <button id="btn-victory-menu" class="btn btn-ghost" type="button">Main Menu</button>
+      </div>
+    </dialog>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

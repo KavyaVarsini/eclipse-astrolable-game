@@ -1,0 +1,19 @@
+{
+  "name": "g1721-eclipse-astrolabe",
+  "version": "1.0.0",
+  "description": "G1721 – Eclipse Astrolabe: A 2D celestial exploration, optical reflection, star triangulation, and astronomical puzzle game.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "2d-game",
+    "html5-canvas",
+    "astronomy",
+    "puzzle-game",
+    "optics",
+    "astrolabe"
+  ],
+  "license": "MIT"
+}
