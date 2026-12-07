@@ -616,6 +616,12 @@ html, body {
   border-color: var(--cyan);
 }
 
+.btn.copied {
+  border-color: var(--emerald);
+  color: var(--emerald);
+  background: rgba(61, 230, 156, 0.14);
+}
+
 .full-width {
   width: 100%;
 }

@@ -20,6 +20,7 @@ import { MenuBackground } from './ui/menuBg.js';
 import { ObservatoryMinimap } from './ui/minimap.js';
 import { InstrumentUI } from './ui/modals.js';
 import { initPwaInstall } from './ui/pwaInstall.js';
+import { copySummaryText, formatVictorySummary } from './ui/shareSummary.js';
 import { TouchControls } from './ui/touchControls.js';
 import { SiteBriefing } from './ui/briefing.js';
 
@@ -329,6 +330,34 @@ document.getElementById('btn-gameover-menu').addEventListener('click', showMainM
 document.getElementById('btn-victory-replay').addEventListener('click', () => showLevelIntro(1));
 document.getElementById('btn-victory-menu').addEventListener('click', showMainMenu);
 
+function resetCopyButton(btn) {
+  if (!btn) return;
+  btn.classList.remove('copied');
+  btn.textContent = '📋 Copy Result';
+}
+
+async function handleCopySummary(btn, isFinalVictory) {
+  if (!session || !btn) return;
+  const text = formatVictorySummary(session, { isFinalVictory });
+  const ok = await copySummaryText(text);
+  if (ok) {
+    audio.playFragment?.();
+    btn.classList.add('copied');
+    btn.textContent = '✓ Copied to Clipboard!';
+    setTimeout(() => resetCopyButton(btn), 2200);
+  } else {
+    btn.textContent = 'Copy Unavailable';
+    setTimeout(() => resetCopyButton(btn), 2000);
+  }
+}
+
+document.getElementById('btn-complete-copy')?.addEventListener('click', (e) => {
+  handleCopySummary(e.currentTarget, false);
+});
+document.getElementById('btn-victory-copy')?.addEventListener('click', (e) => {
+  handleCopySummary(e.currentTarget, true);
+});
+
 // Pause dialog Esc resume
 dialogPause.addEventListener('cancel', (e) => {
   e.preventDefault();
@@ -369,6 +398,7 @@ function handleSessionModals() {
       <div><strong>Star-Chart Fragments:</strong> ${session.fragments.filter((f) => f.collected).length}/${session.fragments.length}</div>
       <div><strong>Umbra Incidents:</strong> ${session.umbraHits}</div>
     `;
+    resetCopyButton(document.getElementById('btn-complete-copy'));
     dialogComplete.showModal();
   } else if (session.state === GAME_STATES.GAME_OVER && handledOutcomeState !== 'gameover') {
     handledOutcomeState = 'gameover';
@@ -383,6 +413,7 @@ function handleSessionModals() {
       <div><strong>Dawn Remaining:</strong> ${Math.ceil(session.dawnTimeLeft)}s</div>
       <div><strong>Observatories Restored:</strong> 4 / 4</div>
     `;
+    resetCopyButton(document.getElementById('btn-victory-copy'));
     dialogVictory.showModal();
   } else if (session.state === GAME_STATES.PLAYING) {
     handledOutcomeState = null;

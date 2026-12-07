@@ -1,4 +1,4 @@
-const CACHE_NAME = 'g1721-astrolabe-v3';
+const CACHE_NAME = 'g1721-astrolabe-v4';
 
 const APP_SHELL = [
   './',
@@ -39,6 +39,7 @@ const APP_SHELL = [
   './src/ui/minimap.js',
   './src/ui/modals.js',
   './src/ui/pwaInstall.js',
+  './src/ui/shareSummary.js',
   './src/ui/touchControls.js',
 ];
 
