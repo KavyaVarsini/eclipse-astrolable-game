@@ -31,11 +31,11 @@ export function renderMinimap(ctx, session, width, height) {
   const { mapX, mapY, scale } = computeMinimapTransform(session.config.bounds, width, height);
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = 'rgba(6, 9, 22, 0.96)';
+  ctx.fillStyle = 'rgba(17, 5, 9, 0.96)';
   ctx.fillRect(0, 0, width, height);
 
   // Subtle coordinate grid
-  ctx.strokeStyle = 'rgba(226, 234, 252, 0.06)';
+  ctx.strokeStyle = 'rgba(248, 233, 238, 0.06)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(width * 0.5, 0);
@@ -50,13 +50,13 @@ export function renderMinimap(ctx, session, width, height) {
     const cy = mapY(session.camera.y);
     const cw = LOGICAL_VIEWPORT.width * scale;
     const ch = LOGICAL_VIEWPORT.height * scale;
-    ctx.strokeStyle = 'rgba(56, 232, 255, 0.32)';
+    ctx.strokeStyle = 'rgba(255, 77, 109, 0.34)';
     ctx.lineWidth = 1;
     ctx.strokeRect(cx, cy, cw, ch);
   }
 
   // Ladders
-  ctx.strokeStyle = 'rgba(242, 193, 90, 0.55)';
+  ctx.strokeStyle = 'rgba(234, 182, 150, 0.55)';
   ctx.lineWidth = 1.5;
   for (const lad of session.ladders || []) {
     const lx = mapX(lad.x + lad.w * 0.5);
@@ -70,12 +70,12 @@ export function renderMinimap(ctx, session, width, height) {
   for (const p of session.platforms || []) {
     if (p.disabled) continue;
     ctx.fillStyle = p.style === 'energy_bridge'
-      ? 'rgba(56, 232, 255, 0.55)'
+      ? 'rgba(255, 77, 109, 0.55)'
       : p.style === 'brass_lift'
-        ? '#c89b3c'
+        ? '#d49b7c'
         : p.oneWay
-          ? '#6570a3'
-          : '#495280';
+          ? '#824d60'
+          : '#5e3242';
     ctx.fillRect(
       mapX(p.x),
       mapY(p.y),
@@ -136,7 +136,7 @@ export function renderMinimap(ctx, session, width, height) {
     const rad = ((m.angleDeg || 0) * Math.PI) / 180;
     const dx = Math.cos(rad) * 4.5;
     const dy = Math.sin(rad) * 4.5;
-    ctx.strokeStyle = m.rotatable ? '#8deeff' : '#b7c2e6';
+    ctx.strokeStyle = m.rotatable ? '#ffb3c1' : '#d6b4be';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(x - dx, y - dy);

@@ -115,7 +115,7 @@ g1721-eclipse-astrolabe/
 ├── README.md
 ├── .gitignore
 ├── assets/                 # Custom game logo (SVG/PNG) and PWA icons (192px, 512px, SVG)
-├── styles/main.css         # Responsive celestial navy/gold/cyan UI styling
+├── styles/main.css         # Responsive Blood Moon / Crimson Eclipse UI styling
 ├── src/
 │   ├── main.js             # Game loop, screen management, fullscreen, PWA, input & audio wiring
 │   ├── core/               # Constants, 2D vector/ray/triangulation math, input, Web Audio synth, save storage

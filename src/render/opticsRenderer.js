@@ -17,7 +17,7 @@ export function renderOpticsAndTelescopes(ctx, session) {
     const ty = tel.y;
 
     // Brass tripod legs
-    ctx.strokeStyle = '#c4983f';
+    ctx.strokeStyle = '#c98c6b';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(tx, ty - 26);
@@ -32,9 +32,9 @@ export function renderOpticsAndTelescopes(ctx, session) {
     ctx.save();
     ctx.translate(tx, ty - 28);
     ctx.rotate(-0.62);
-    ctx.fillStyle = obscured ? '#4a3048' : '#e0b354';
+    ctx.fillStyle = obscured ? '#4a2030' : '#e0a888';
     ctx.fillRect(-16, -6, 36, 12);
-    ctx.fillStyle = obscured ? '#ff3b5c' : PALETTE.electricCyan;
+    ctx.fillStyle = obscured ? '#ff1f44' : PALETTE.electricCyan;
     ctx.fillRect(18, -7, 5, 14);
     ctx.restore();
 
@@ -86,7 +86,7 @@ export function renderOpticsAndTelescopes(ctx, session) {
   // 3. Light Emitters
   for (const em of emitters) {
     ctx.save();
-    ctx.fillStyle = em.active ? em.color : '#44486b';
+    ctx.fillStyle = em.active ? em.color : '#542d3d';
     ctx.beginPath();
     ctx.arc(em.x, em.y, 11, 0, Math.PI * 2);
     ctx.fill();
@@ -103,14 +103,14 @@ export function renderOpticsAndTelescopes(ctx, session) {
     ctx.save();
 
     // Brass pedestal ring
-    ctx.strokeStyle = isNear ? PALETTE.electricCyan : 'rgba(242, 193, 90, 0.5)';
+    ctx.strokeStyle = isNear ? PALETTE.electricCyan : 'rgba(234, 182, 150, 0.55)';
     ctx.lineWidth = isNear ? 2.5 : 1.5;
     ctx.beginPath();
     ctx.arc(m.x, m.y, 18, 0, Math.PI * 2);
     ctx.stroke();
 
     // Mirror backing + silvered reflective face
-    ctx.strokeStyle = '#c4983f';
+    ctx.strokeStyle = '#c98c6b';
     ctx.lineWidth = 7;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -118,7 +118,7 @@ export function renderOpticsAndTelescopes(ctx, session) {
     ctx.lineTo(geom.bx, geom.by);
     ctx.stroke();
 
-    ctx.strokeStyle = '#e8f7ff';
+    ctx.strokeStyle = '#ffe8ee';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(geom.ax, geom.ay);
@@ -143,20 +143,20 @@ export function renderOpticsAndTelescopes(ctx, session) {
       const g = ctx.createRadialGradient(ap.x, ap.y, 3, ap.x, ap.y, r * 1.8);
       g.addColorStop(0, '#ffffff');
       g.addColorStop(0.45, ap.requiredColor || PALETTE.electricCyan);
-      g.addColorStop(1, 'rgba(56, 232, 255, 0)');
+      g.addColorStop(1, 'rgba(255, 77, 109, 0)');
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(ap.x, ap.y, r * 1.8, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    ctx.strokeStyle = ap.activated ? '#3de69c' : (ap.requiredColor || PALETTE.antiqueGold);
+    ctx.strokeStyle = ap.activated ? '#4ce6a6' : (ap.requiredColor || PALETTE.antiqueGold);
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.arc(ap.x, ap.y, r * 0.72, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.fillStyle = ap.activated ? '#3de69c' : '#181c3a';
+    ctx.fillStyle = ap.activated ? '#4ce6a6' : '#2b101b';
     ctx.beginPath();
     ctx.arc(ap.x, ap.y, 7, 0, Math.PI * 2);
     ctx.fill();

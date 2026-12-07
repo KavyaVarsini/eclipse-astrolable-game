@@ -13,10 +13,10 @@ export const LEVEL_4 = {
   difficulty: 'Expert',
   dawnDuration: 420,
   theme: {
-    skyTop: '#040512',
-    skyMid: '#1f103d',
-    skyHorizon: '#4b2348',
-    cloudColor: 'rgba(242, 193, 90, 0.14)',
+    skyTop: '#0a0205',
+    skyMid: '#2d0a16',
+    skyHorizon: '#6b1c2a',
+    cloudColor: 'rgba(234, 182, 150, 0.16)',
     architecture: 'sanctuary',
   },
   description:
@@ -94,8 +94,8 @@ export const LEVEL_4 = {
   ],
 
   emitters: [
-    { id: 'l4_em_cyan', x: 640, y: 600, angleDeg: 0, color: '#38e8ff', active: true },
-    { id: 'l4_em_gold', x: 2110, y: 620, angleDeg: 180, color: '#f2c15a', active: true },
+    { id: 'l4_em_cyan', x: 640, y: 600, angleDeg: 0, color: '#ff4d6d', active: true },
+    { id: 'l4_em_gold', x: 2110, y: 620, angleDeg: 180, color: '#eab696', active: true },
   ],
 
   mirrors: [
@@ -106,8 +106,8 @@ export const LEVEL_4 = {
   ],
 
   apertures: [
-    { id: 'l4_ap_cyan', label: 'Sanctuary Cyan Node', x: 1245, y: 380, radius: 22, requiredColor: '#38e8ff' },
-    { id: 'l4_ap_gold', label: 'Sanctuary Solar Node', x: 1535, y: 400, radius: 22, requiredColor: '#f2c15a' },
+    { id: 'l4_ap_cyan', label: 'Sanctuary Crimson Node', x: 1245, y: 380, radius: 22, requiredColor: '#ff4d6d' },
+    { id: 'l4_ap_gold', label: 'Sanctuary Solar Node', x: 1535, y: 400, radius: 22, requiredColor: '#eab696' },
   ],
 
   blockers: [],
@@ -186,10 +186,10 @@ export const LEVEL_4 = {
       },
     ],
     rings: [
-      { id: 'r1', name: 'Corona Outer Ring', initialDeg: 0, targetDeg: 60, toleranceDeg: 8, stepDeg: 15, color: '#f2c15a' },
-      { id: 'r2', name: 'Ecliptic Ring', initialDeg: 90, targetDeg: 180, toleranceDeg: 8, stepDeg: 15, color: '#ff8c3a' },
-      { id: 'r3', name: 'Lunar Azimuth Ring', initialDeg: 150, targetDeg: 300, toleranceDeg: 8, stepDeg: 15, color: '#9c7cff' },
-      { id: 'r4', name: 'Zenith Core Ring', initialDeg: 0, targetDeg: 90, toleranceDeg: 8, stepDeg: 15, color: '#38e8ff' },
+      { id: 'r1', name: 'Corona Outer Ring', initialDeg: 0, targetDeg: 60, toleranceDeg: 8, stepDeg: 15, color: '#eab696' },
+      { id: 'r2', name: 'Ecliptic Ring', initialDeg: 90, targetDeg: 180, toleranceDeg: 8, stepDeg: 15, color: '#ff9642' },
+      { id: 'r3', name: 'Lunar Azimuth Ring', initialDeg: 150, targetDeg: 300, toleranceDeg: 8, stepDeg: 15, color: '#c95b7b' },
+      { id: 'r4', name: 'Zenith Core Ring', initialDeg: 0, targetDeg: 90, toleranceDeg: 8, stepDeg: 15, color: '#ff4d6d' },
     ],
   },
 

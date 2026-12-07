@@ -13,7 +13,7 @@ export function renderWorld(ctx, session) {
   // 1. Ladders / Celestial Stairs
   for (const lad of ladders) {
     ctx.save();
-    ctx.strokeStyle = 'rgba(242, 193, 90, 0.72)';
+    ctx.strokeStyle = 'rgba(234, 182, 150, 0.72)';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(lad.x + 5, lad.y);
@@ -36,9 +36,9 @@ export function renderWorld(ctx, session) {
   for (const b of blockers) {
     if (b.disabled) continue;
     ctx.save();
-    ctx.fillStyle = '#2c1f54';
+    ctx.fillStyle = '#3d1020';
     ctx.fillRect(b.x, b.y, b.w, b.h);
-    ctx.strokeStyle = '#ff8c3a';
+    ctx.strokeStyle = '#ff9642';
     ctx.lineWidth = 2;
     ctx.strokeRect(b.x, b.y, b.w, b.h);
     ctx.restore();
@@ -51,8 +51,8 @@ export function renderWorld(ctx, session) {
     if (p.style === 'brass_lift') {
       // Moving astronomical platform
       const grad = ctx.createLinearGradient(p.x, p.y, p.x, p.y + p.h);
-      grad.addColorStop(0, '#c89b3c');
-      grad.addColorStop(1, '#5a3e1b');
+      grad.addColorStop(0, '#d49b7c');
+      grad.addColorStop(1, '#662f21');
       ctx.fillStyle = grad;
       ctx.fillRect(p.x, p.y, p.w, p.h);
       ctx.strokeStyle = PALETTE.electricCyan;
@@ -64,7 +64,7 @@ export function renderWorld(ctx, session) {
       ctx.arc(p.x + p.w * 0.5, p.y + p.h * 0.5, 4, 0, Math.PI * 2);
       ctx.fill();
     } else if (p.style === 'energy_bridge') {
-      ctx.fillStyle = 'rgba(56, 232, 255, 0.28)';
+      ctx.fillStyle = 'rgba(255, 77, 109, 0.28)';
       ctx.fillRect(p.x, p.y, p.w, p.h);
       ctx.strokeStyle = PALETTE.electricCyan;
       ctx.lineWidth = 2;
@@ -72,8 +72,8 @@ export function renderWorld(ctx, session) {
     } else if (p.oneWay) {
       // Ornate floating stone ledge
       const grad = ctx.createLinearGradient(p.x, p.y, p.x, p.y + p.h);
-      grad.addColorStop(0, '#4f5885');
-      grad.addColorStop(1, '#232847');
+      grad.addColorStop(0, '#683b4c');
+      grad.addColorStop(1, '#2b131e');
       ctx.fillStyle = grad;
       ctx.fillRect(p.x, p.y, p.w, p.h);
       ctx.fillStyle = PALETTE.antiqueGold;
@@ -81,18 +81,18 @@ export function renderWorld(ctx, session) {
     } else {
       // Main Observatory Balcony with carved under-corbels
       const grad = ctx.createLinearGradient(p.x, p.y, p.x, p.y + p.h);
-      grad.addColorStop(0, '#5a6394');
-      grad.addColorStop(0.3, '#2d3359');
-      grad.addColorStop(1, '#151833');
+      grad.addColorStop(0, '#6e4050');
+      grad.addColorStop(0.3, '#381826');
+      grad.addColorStop(1, '#180810');
       ctx.fillStyle = grad;
       ctx.fillRect(p.x, p.y, p.w, p.h);
 
-      // Gold top trim
+      // Rose-gold top trim
       ctx.fillStyle = PALETTE.antiqueGold;
       ctx.fillRect(p.x, p.y, p.w, 4);
 
       // Decorative stone arch ribs beneath
-      ctx.strokeStyle = 'rgba(226, 234, 252, 0.14)';
+      ctx.strokeStyle = 'rgba(248, 233, 238, 0.14)';
       ctx.lineWidth = 1.5;
       for (let x = p.x + 28; x < p.x + p.w - 20; x += 48) {
         ctx.beginPath();
@@ -119,11 +119,11 @@ export function renderWorld(ctx, session) {
     }
 
     const ratio = tile.state === 'cracking' ? Math.min(1, tile.timer / PHYSICS.crumbleDuration) : 0;
-    ctx.fillStyle = tile.state === 'cracking' ? '#5e3c46' : '#4a4e78';
+    ctx.fillStyle = tile.state === 'cracking' ? '#6e2e3c' : '#573240';
     ctx.fillRect(tx, tile.y, tile.w, tile.h);
 
     // Top warning strip
-    ctx.fillStyle = tile.state === 'cracking' ? PALETTE.solarAmber : '#8c94b8';
+    ctx.fillStyle = tile.state === 'cracking' ? PALETTE.solarAmber : '#a68492';
     ctx.fillRect(tx, tile.y, tile.w, 3);
 
     // Progressive cracks
@@ -143,7 +143,7 @@ export function renderWorld(ctx, session) {
     // Countdown progress bar above cracking tile
     if (tile.state === 'cracking') {
       const rem = 1 - ratio;
-      ctx.fillStyle = 'rgba(7, 11, 26, 0.75)';
+      ctx.fillStyle = 'rgba(17, 5, 9, 0.78)';
       ctx.fillRect(tx + 6, tile.y - 8, tile.w - 12, 4);
       ctx.fillStyle = rem < 0.35 ? PALETTE.crimsonUmbra : PALETTE.solarAmber;
       ctx.fillRect(tx + 6, tile.y - 8, (tile.w - 12) * rem, 4);
@@ -154,7 +154,7 @@ export function renderWorld(ctx, session) {
   // 5. Checkpoints (Celestial Braziers)
   for (const cp of checkpoints) {
     ctx.save();
-    ctx.fillStyle = '#40456e';
+    ctx.fillStyle = '#4e2736';
     ctx.fillRect(cp.x - 10, cp.y - 26, 20, 26);
     ctx.fillStyle = PALETTE.antiqueGold;
     ctx.fillRect(cp.x - 14, cp.y - 30, 28, 6);
@@ -164,7 +164,7 @@ export function renderWorld(ctx, session) {
       const g = ctx.createRadialGradient(cp.x, cp.y - 40, 2, cp.x, cp.y - 40, 24 * pulse);
       g.addColorStop(0, '#ffffff');
       g.addColorStop(0.35, PALETTE.electricCyan);
-      g.addColorStop(1, 'rgba(56, 232, 255, 0)');
+      g.addColorStop(1, 'rgba(255, 77, 109, 0)');
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(cp.x, cp.y - 40, 24 * pulse, 0, Math.PI * 2);
@@ -182,8 +182,8 @@ export function renderWorld(ctx, session) {
     const fy = frag.y + bob;
 
     const glow = ctx.createRadialGradient(fx, fy, 2, fx, fy, 24);
-    glow.addColorStop(0, 'rgba(242, 193, 90, 0.75)');
-    glow.addColorStop(1, 'rgba(242, 193, 90, 0)');
+    glow.addColorStop(0, 'rgba(234, 182, 150, 0.75)');
+    glow.addColorStop(1, 'rgba(234, 182, 150, 0)');
     ctx.fillStyle = glow;
     ctx.beginPath();
     ctx.arc(fx, fy, 24, 0, Math.PI * 2);
@@ -212,7 +212,7 @@ export function renderWorld(ctx, session) {
   ctx.save();
   const bx = beacon.x;
   const by = beacon.y;
-  ctx.fillStyle = '#2f355c';
+  ctx.fillStyle = '#381826';
   ctx.fillRect(bx - 22, by - 14, 44, 14);
   ctx.fillStyle = PALETTE.antiqueGold;
   ctx.fillRect(bx - 16, by - 22, 32, 8);
@@ -227,10 +227,10 @@ export function renderWorld(ctx, session) {
   ctx.lineTo(bx - 15, by - 52);
   ctx.closePath();
   ctx.fillStyle = beacon.activated
-    ? '#3de69c'
+    ? '#4ce6a6'
     : ready
       ? PALETTE.electricCyan
-      : '#49507a';
+      : '#5e3244';
   ctx.fill();
   ctx.strokeStyle = PALETTE.antiqueGold;
   ctx.lineWidth = 2;
@@ -239,8 +239,8 @@ export function renderWorld(ctx, session) {
   if (beacon.activated || ready) {
     const beamAlpha = beacon.activated ? 0.55 : 0.18 + Math.sin(elapsed * 4) * 0.08;
     const beamGrad = ctx.createLinearGradient(bx, by - 90, bx, 0);
-    beamGrad.addColorStop(0, `rgba(56, 232, 255, ${beamAlpha})`);
-    beamGrad.addColorStop(1, 'rgba(56, 232, 255, 0)');
+    beamGrad.addColorStop(0, `rgba(255, 77, 109, ${beamAlpha})`);
+    beamGrad.addColorStop(1, 'rgba(255, 77, 109, 0)');
     ctx.fillStyle = beamGrad;
     ctx.fillRect(bx - 14, 0, 28, by - 90);
   }
@@ -255,7 +255,7 @@ function _drawAstrolabePedestal(ctx, pos, astrolabe, elapsed, isSub) {
   const baseRadius = isSub ? 28 : 42;
 
   // Stone & brass pedestal stand
-  ctx.fillStyle = '#2d3359';
+  ctx.fillStyle = '#381826';
   ctx.fillRect(pos.x - 20, pos.y - 26, 40, 26);
   ctx.fillStyle = PALETTE.antiqueGold;
   ctx.fillRect(pos.x - 24, pos.y - 30, 48, 5);

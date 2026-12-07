@@ -305,7 +305,7 @@ export class InstrumentUI {
     const dawn = session.getDawnProgress();
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#040611';
+    ctx.fillStyle = '#0c0307';
     ctx.fillRect(0, 0, W, H);
 
     // Circular eyepiece clip
@@ -315,13 +315,13 @@ export class InstrumentUI {
     ctx.clip();
 
     const grad = ctx.createRadialGradient(W * 0.5, H * 0.5, 20, W * 0.5, H * 0.5, 195);
-    grad.addColorStop(0, dawn > 0.7 ? '#2c1f4e' : '#10183c');
-    grad.addColorStop(1, '#040613');
+    grad.addColorStop(0, dawn > 0.7 ? '#4d1424' : '#2b0b17');
+    grad.addColorStop(1, '#0d0307');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
     // Subtle azimuth grid
-    ctx.strokeStyle = 'rgba(56, 232, 255, 0.14)';
+    ctx.strokeStyle = 'rgba(255, 77, 109, 0.16)';
     ctx.lineWidth = 1;
     for (const r of [60, 120, 175]) {
       ctx.beginPath();
@@ -346,7 +346,7 @@ export class InstrumentUI {
 
       const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, star.isTarget ? 18 : 10);
       glow.addColorStop(0, '#ffffff');
-      glow.addColorStop(0.4, recorded ? PALETTE.emeraldValid : star.isTarget ? PALETTE.electricCyan : '#a8b8ff');
+      glow.addColorStop(0.4, recorded ? PALETTE.emeraldValid : star.isTarget ? PALETTE.electricCyan : '#d6a4b5');
       glow.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
@@ -417,7 +417,7 @@ export class InstrumentUI {
     const H = this.triCanvas.height;
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#070b1a';
+    ctx.fillStyle = '#110509';
     ctx.fillRect(0, 0, W, H);
 
     const mapX = (sx) => W * 0.5 + sx * 0.65;
@@ -552,13 +552,13 @@ export class InstrumentUI {
 
     ctx.clearRect(0, 0, W, H);
     const bg = ctx.createRadialGradient(cx, cy, 10, cx, cy, 220);
-    bg.addColorStop(0, '#171d48');
-    bg.addColorStop(1, '#060916');
+    bg.addColorStop(0, '#36101e');
+    bg.addColorStop(1, '#0d0307');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
     // Fixed outer degree compass
-    ctx.strokeStyle = 'rgba(242, 193, 90, 0.28)';
+    ctx.strokeStyle = 'rgba(234, 182, 150, 0.3)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.arc(cx, cy, 185, 0, Math.PI * 2);

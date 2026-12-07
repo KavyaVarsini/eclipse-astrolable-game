@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="G1721 – Eclipse Astrolabe Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="G1721 – Eclipse Astrolabe Blood Moon Logo">
   <defs>
     <radialGradient id="skyBg" cx="32%" cy="50%" r="75%">
-      <stop offset="0%" stop-color="#1a2254" />
-      <stop offset="50%" stop-color="#0b1029" />
-      <stop offset="100%" stop-color="#050814" />
+      <stop offset="0%" stop-color="#3b0f1e" />
+      <stop offset="50%" stop-color="#1a060e" />
+      <stop offset="100%" stop-color="#0b0206" />
     </radialGradient>
 
     <radialGradient id="eclipseCorona" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.95" />
-      <stop offset="32%" stop-color="#f2c15a" stop-opacity="0.7" />
-      <stop offset="58%" stop-color="#ff8c3a" stop-opacity="0.28" />
-      <stop offset="82%" stop-color="#38e8ff" stop-opacity="0.1" />
-      <stop offset="100%" stop-color="#050814" stop-opacity="0" />
+      <stop offset="0%" stop-color="#fff0e8" stop-opacity="0.95" />
+      <stop offset="32%" stop-color="#ff4d6d" stop-opacity="0.7" />
+      <stop offset="58%" stop-color="#ff9642" stop-opacity="0.3" />
+      <stop offset="82%" stop-color="#eab696" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#0b0206" stop-opacity="0" />
     </radialGradient>
 
     <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fff1bd" />
-      <stop offset="45%" stop-color="#f2c15a" />
-      <stop offset="100%" stop-color="#c48324" />
+      <stop offset="0%" stop-color="#fff0e6" />
+      <stop offset="45%" stop-color="#eab696" />
+      <stop offset="100%" stop-color="#b86b4f" />
     </linearGradient>
 
     <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#fff6d6" />
-      <stop offset="55%" stop-color="#f2c15a" />
-      <stop offset="100%" stop-color="#38e8ff" />
+      <stop offset="0%" stop-color="#fff2ec" />
+      <stop offset="55%" stop-color="#eab696" />
+      <stop offset="100%" stop-color="#ff4d6d" />
     </linearGradient>
 
-    <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <filter id="crimsonGlow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="4" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
@@ -35,83 +35,58 @@
     </filter>
   </defs>
 
-  <!-- Cosmic Backdrop -->
   <rect width="1200" height="640" rx="28" fill="url(#skyBg)" />
-  <rect x="14" y="14" width="1172" height="612" rx="20" fill="none" stroke="rgba(242,193,90,0.28)" stroke-width="1.5" />
+  <rect x="14" y="14" width="1172" height="612" rx="20" fill="none" stroke="rgba(234,182,150,0.3)" stroke-width="1.5" />
 
-  <!-- Subtle Starfield & Constellation Lines -->
-  <g stroke="rgba(56,232,255,0.2)" stroke-width="1.2" fill="none">
-    <polyline points="85,120 165,78 265,112 375,70 480,124" />
+  <g stroke="rgba(255,77,109,0.22)" stroke-width="1.2" fill="none">
+    <polyline points="75,90 155,56 245,80 345,50 450,88" />
     <polyline points="720,96 845,68 975,110 1095,84" />
     <polyline points="695,525 820,560 950,515 1075,552" />
   </g>
-  <g fill="#e2eafc">
-    <circle cx="85" cy="120" r="2.2" opacity="0.8" />
-    <circle cx="165" cy="78" r="2.8" fill="#38e8ff" opacity="0.9" />
-    <circle cx="265" cy="112" r="1.8" opacity="0.7" />
-    <circle cx="375" cy="70" r="2.5" fill="#f2c15a" opacity="0.9" />
-    <circle cx="480" cy="124" r="2" opacity="0.7" />
+  <g fill="#f8e9ee">
+    <circle cx="75" cy="90" r="2.2" opacity="0.8" />
+    <circle cx="155" cy="56" r="2.8" fill="#ff4d6d" opacity="0.9" />
+    <circle cx="245" cy="80" r="1.8" opacity="0.7" />
+    <circle cx="345" cy="50" r="2.5" fill="#eab696" opacity="0.9" />
+    <circle cx="450" cy="88" r="2" opacity="0.7" />
     <circle cx="720" cy="96" r="2" opacity="0.7" />
-    <circle cx="845" cy="68" r="2.6" fill="#38e8ff" opacity="0.85" />
+    <circle cx="845" cy="68" r="2.6" fill="#ff4d6d" opacity="0.85" />
     <circle cx="975" cy="110" r="1.9" opacity="0.65" />
-    <circle cx="1095" cy="84" r="2.4" fill="#f2c15a" opacity="0.85" />
+    <circle cx="1095" cy="84" r="2.4" fill="#eab696" opacity="0.85" />
     <circle cx="695" cy="525" r="2" opacity="0.65" />
-    <circle cx="820" cy="560" r="2.5" fill="#38e8ff" opacity="0.8" />
+    <circle cx="820" cy="560" r="2.5" fill="#ff4d6d" opacity="0.8" />
     <circle cx="950" cy="515" r="2.1" opacity="0.7" />
-    <circle cx="1075" cy="552" r="2.4" fill="#f2c15a" opacity="0.8" />
-    <circle cx="110" cy="520" r="2" opacity="0.55" />
-    <circle cx="540" cy="540" r="1.8" opacity="0.5" />
-    <circle cx="620" cy="145" r="1.6" opacity="0.55" />
+    <circle cx="1075" cy="552" r="2.4" fill="#eab696" opacity="0.8" />
   </g>
 
-  <!-- Astrolabe Emblem (Centered at 315, 320) -->
   <g transform="translate(315, 320)">
     <circle cx="0" cy="0" r="245" fill="url(#eclipseCorona)" opacity="0.45" />
-
-    <!-- Triangulation & Optical Light Rays -->
-    <g filter="url(#cyanGlow)" stroke="#38e8ff" stroke-width="2" opacity="0.85">
+    <g filter="url(#crimsonGlow)" stroke="#ff4d6d" stroke-width="2" opacity="0.85">
       <line x1="-225" y1="75" x2="185" y2="-135" />
-      <line x1="-150" y1="-175" x2="185" y2="-135" stroke-dasharray="6 5" opacity="0.65" />
-      <line x1="0" y1="-235" x2="0" y2="235" stroke="#e2eafc" stroke-width="1" opacity="0.28" />
-      <line x1="-235" y1="0" x2="235" y2="0" stroke="#e2eafc" stroke-width="1" opacity="0.28" />
+      <line x1="0" y1="-235" x2="0" y2="235" stroke="#f8e9ee" stroke-width="1" opacity="0.28" />
+      <line x1="-235" y1="0" x2="235" y2="0" stroke="#f8e9ee" stroke-width="1" opacity="0.28" />
     </g>
-
-    <!-- Outer Engraved Brass Astrolabe Ring -->
     <circle cx="0" cy="0" r="206" fill="none" stroke="url(#goldMetal)" stroke-width="6" />
-    <circle cx="0" cy="0" r="190" fill="none" stroke="rgba(242,193,90,0.45)" stroke-width="2" stroke-dasharray="10 8" />
-
-    <!-- Cardinal Compass Diamonds -->
-    <polygon points="0,-220 8,-206 0,-192 -8,-206" fill="#f2c15a" />
-    <polygon points="0,220 8,206 0,192 -8,206" fill="#f2c15a" />
-    <polygon points="-220,0 -206,-8 -192,0 -206,8" fill="#f2c15a" />
-    <polygon points="220,0 206,-8 192,0 206,8" fill="#f2c15a" />
-
-    <!-- Electric Cyan Orbital Ring -->
-    <circle cx="0" cy="0" r="154" fill="none" stroke="#38e8ff" stroke-width="4.5" filter="url(#cyanGlow)" />
-    <circle cx="154" cy="0" r="8" fill="#ffffff" stroke="#38e8ff" stroke-width="3" />
-    <circle cx="-109" cy="-109" r="6" fill="#38e8ff" />
-
-    <!-- Solar Amber Inner Ring -->
-    <circle cx="0" cy="0" r="108" fill="none" stroke="#ff8c3a" stroke-width="4" stroke-dasharray="28 10" />
-    <circle cx="0" cy="-108" r="7" fill="#fff1bd" stroke="#ff8c3a" stroke-width="2.5" />
-
-    <!-- Total Solar Eclipse Core -->
+    <circle cx="0" cy="0" r="190" fill="none" stroke="rgba(234,182,150,0.45)" stroke-width="2" stroke-dasharray="10 8" />
+    <polygon points="0,-220 8,-206 0,-192 -8,-206" fill="#eab696" />
+    <polygon points="0,220 8,206 0,192 -8,206" fill="#eab696" />
+    <polygon points="-220,0 -206,-8 -192,0 -206,8" fill="#eab696" />
+    <polygon points="220,0 206,-8 192,0 206,8" fill="#eab696" />
+    <circle cx="0" cy="0" r="154" fill="none" stroke="#ff4d6d" stroke-width="4.5" filter="url(#crimsonGlow)" />
+    <circle cx="154" cy="0" r="8" fill="#ffffff" stroke="#ff4d6d" stroke-width="3" />
+    <circle cx="0" cy="0" r="108" fill="none" stroke="#ff9642" stroke-width="4" stroke-dasharray="28 10" />
+    <circle cx="0" cy="-108" r="7" fill="#fff0e6" stroke="#ff9642" stroke-width="2.5" />
     <circle cx="0" cy="0" r="64" fill="url(#eclipseCorona)" />
-    <circle cx="0" cy="0" r="50" fill="#060918" stroke="url(#goldMetal)" stroke-width="3" />
-    <!-- Diamond-ring flare on upper-right limb -->
-    <circle cx="36" cy="-35" r="7" fill="#fff7dc" filter="url(#cyanGlow)" />
+    <circle cx="0" cy="0" r="50" fill="#110408" stroke="url(#goldMetal)" stroke-width="3" />
+    <circle cx="36" cy="-35" r="7" fill="#fff2ec" filter="url(#crimsonGlow)" />
   </g>
 
-  <!-- Right-Side Typography Lockup -->
   <g transform="translate(575, 215)">
-    <rect x="0" y="0" width="118" height="32" rx="16" fill="rgba(56,232,255,0.12)" stroke="rgba(56,232,255,0.55)" stroke-width="1.5" />
-    <text x="59" y="21" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="800" letter-spacing="4" fill="#38e8ff">G1721</text>
-
+    <rect x="0" y="0" width="118" height="32" rx="16" fill="rgba(255,77,109,0.14)" stroke="rgba(255,77,109,0.58)" stroke-width="1.5" />
+    <text x="59" y="21" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="800" letter-spacing="4" fill="#ff4d6d">G1721</text>
     <text x="0" y="96" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-weight="700" letter-spacing="4" fill="url(#titleGrad)">ECLIPSE</text>
-    <text x="0" y="168" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" letter-spacing="5" fill="#f2c15a">ASTROLABE</text>
-
+    <text x="0" y="168" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" letter-spacing="5" fill="#eab696">ASTROLABE</text>
     <line x1="2" y1="194" x2="545" y2="194" stroke="url(#goldMetal)" stroke-width="2" opacity="0.6" />
-
-    <text x="2" y="226" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" letter-spacing="3.2" fill="#e2eafc" opacity="0.88">CELESTIAL EXPLORATION &amp; PUZZLE</text>
+    <text x="2" y="226" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" letter-spacing="3.2" fill="#f8e9ee" opacity="0.88">CELESTIAL EXPLORATION &amp; PUZZLE</text>
   </g>
 </svg>

@@ -1,15 +1,15 @@
 :root {
-  --bg-navy: #070b1a;
-  --bg-indigo: #131636;
-  --bg-panel: rgba(14, 18, 44, 0.92);
-  --cyan: #38e8ff;
-  --gold: #f2c15a;
-  --amber: #ff8c3a;
-  --violet: #9c7cff;
-  --silver: #e2eafc;
-  --emerald: #3de69c;
-  --crimson: #ff3b5c;
-  --border-gold: rgba(242, 193, 90, 0.38);
+  --bg-navy: #110509;
+  --bg-indigo: #240a14;
+  --bg-panel: rgba(24, 8, 15, 0.94);
+  --cyan: #ff4d6d;
+  --gold: #eab696;
+  --amber: #ff9642;
+  --violet: #c95b7b;
+  --silver: #f8e9ee;
+  --emerald: #4ce6a6;
+  --crimson: #ff1f44;
+  --border-gold: rgba(234, 182, 150, 0.4);
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: 'Cinzel', Georgia, serif;
 }
@@ -39,7 +39,7 @@ html, body {
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at center, #14183c 0%, #050814 100%);
+  background: radial-gradient(circle at center, #2b0b17 0%, #090306 100%);
 }
 
 #game-canvas {
@@ -49,7 +49,7 @@ html, body {
   max-width: 177.78dvh;
   max-height: 100%;
   display: block;
-  border: 1px solid rgba(242, 193, 90, 0.22);
+  border: 1px solid rgba(234, 182, 150, 0.25);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
   background: var(--bg-navy);
   touch-action: none;
@@ -96,7 +96,7 @@ html, body {
 }
 
 .hud-card {
-  background: rgba(9, 13, 33, 0.82);
+  background: rgba(20, 7, 13, 0.86);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border-gold);
   border-radius: 10px;
@@ -170,20 +170,20 @@ html, body {
 }
 
 .shadow-pill.penumbra {
-  background: rgba(156, 124, 255, 0.24);
-  color: #d8c7ff;
-  border: 1px solid rgba(156, 124, 255, 0.55);
+  background: rgba(201, 91, 123, 0.22);
+  color: #f4b8c8;
+  border: 1px solid rgba(201, 91, 123, 0.55);
 }
 
 .shadow-pill.warning {
-  background: rgba(255, 140, 58, 0.24);
+  background: rgba(255, 150, 66, 0.24);
   color: var(--amber);
   border: 1px solid var(--amber);
 }
 
 .shadow-pill.umbra {
-  background: rgba(255, 59, 92, 0.28);
-  color: #ff99aa;
+  background: rgba(255, 31, 68, 0.28);
+  color: #ffb3bf;
   border: 1px solid var(--crimson);
 }
 
@@ -221,7 +221,7 @@ html, body {
   justify-content: center;
   border-radius: 10px;
   border: 1px solid var(--border-gold);
-  background: rgba(9, 13, 33, 0.86);
+  background: rgba(20, 7, 13, 0.88);
   color: var(--silver);
   font-size: 17px;
   cursor: pointer;
@@ -252,8 +252,8 @@ html, body {
 .hud-tutorial {
   align-self: center;
   max-width: min(720px, 100%);
-  background: rgba(12, 17, 42, 0.88);
-  border: 1px solid rgba(56, 232, 255, 0.45);
+  background: rgba(26, 9, 16, 0.9);
+  border: 1px solid rgba(255, 77, 109, 0.48);
   border-radius: 10px;
   padding: 9px 16px;
   font-size: 13px;
@@ -264,7 +264,7 @@ html, body {
 .hud-toast {
   align-self: center;
   max-width: 100%;
-  background: rgba(15, 22, 54, 0.94);
+  background: rgba(34, 11, 20, 0.95);
   border: 1px solid var(--gold);
   border-radius: 999px;
   padding: 8px 20px;
@@ -315,7 +315,7 @@ html, body {
   width: 100%;
   height: auto;
   border-radius: 8px;
-  border: 1px solid rgba(56, 232, 255, 0.24);
+  border: 1px solid rgba(255, 77, 109, 0.28);
 }
 
 .minimap-legend {
@@ -344,7 +344,7 @@ html, body {
 .lg-you { background: #ffffff; box-shadow: 0 0 4px var(--cyan); }
 .lg-chart { background: var(--gold); transform: rotate(45deg); border-radius: 1px; }
 .lg-scope { background: var(--cyan); }
-.lg-mirror { background: #8deeff; width: 9px; height: 2.5px; border-radius: 2px; }
+.lg-mirror { background: #ffb3c1; width: 9px; height: 2.5px; border-radius: 2px; }
 .lg-cp { background: var(--emerald); border-radius: 1px; }
 
 /* Mobile / Touch Controls */
@@ -415,8 +415,8 @@ html, body {
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  border: 1px solid rgba(242, 193, 90, 0.45);
-  background: rgba(11, 16, 40, 0.82);
+  border: 1px solid rgba(234, 182, 150, 0.45);
+  background: rgba(24, 8, 15, 0.84);
   backdrop-filter: blur(8px);
   color: var(--silver);
   font-family: var(--font-sans);
@@ -435,15 +435,15 @@ html, body {
 
 .touch-btn.pressed {
   transform: scale(0.93);
-  background: rgba(56, 232, 255, 0.25);
+  background: rgba(255, 77, 109, 0.28);
   border-color: var(--cyan);
   color: #fff;
 }
 
 .touch-btn.active-target {
   border-color: var(--cyan);
-  background: rgba(20, 42, 74, 0.9);
-  box-shadow: 0 0 14px rgba(56, 232, 255, 0.35);
+  background: rgba(58, 16, 30, 0.92);
+  box-shadow: 0 0 14px rgba(255, 77, 109, 0.38);
 }
 
 .touch-mini {
@@ -463,8 +463,8 @@ html, body {
 .touch-jump {
   width: 72px;
   height: 58px;
-  border-color: rgba(56, 232, 255, 0.55);
-  background: rgba(16, 30, 62, 0.86);
+  border-color: rgba(255, 77, 109, 0.55);
+  background: rgba(46, 12, 24, 0.88);
   color: var(--cyan);
 }
 
@@ -489,7 +489,7 @@ html, body {
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(7, 11, 26, 0.92);
+  background: rgba(17, 5, 9, 0.92);
   z-index: 20;
 }
 
@@ -511,10 +511,10 @@ html, body {
   text-align: center;
   padding: 36px 32px;
   border-radius: 18px;
-  background: rgba(9, 13, 34, 0.78);
+  background: rgba(20, 7, 13, 0.8);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-gold);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
 }
 
 .menu-logo {
@@ -524,8 +524,8 @@ html, body {
   height: auto;
   margin: 0 auto 16px;
   border-radius: 12px;
-  border: 1px solid rgba(242, 193, 90, 0.34);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(234, 182, 150, 0.36);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.58);
 }
 
 .emblem-wrap {
@@ -590,13 +590,13 @@ html, body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #f2c15a, #e29636);
-  color: #0b0e1f;
+  background: linear-gradient(135deg, #f3c4a4, #d47a5e);
+  color: #1a060d;
 }
 
 .btn-secondary {
-  background: rgba(31, 39, 82, 0.85);
-  border-color: rgba(56, 232, 255, 0.38);
+  background: rgba(52, 16, 30, 0.86);
+  border-color: rgba(255, 77, 109, 0.42);
   color: var(--silver);
 }
 
@@ -606,26 +606,26 @@ html, body {
 
 .btn-ghost {
   background: transparent;
-  border-color: rgba(226, 234, 252, 0.25);
+  border-color: rgba(248, 233, 238, 0.25);
   color: var(--silver);
 }
 
 .btn-install {
   grid-column: 1 / -1;
-  background: rgba(56, 232, 255, 0.14);
-  border-color: rgba(56, 232, 255, 0.55);
+  background: rgba(255, 77, 109, 0.16);
+  border-color: rgba(255, 77, 109, 0.58);
   color: var(--cyan);
 }
 
 .btn-install:hover {
-  background: rgba(56, 232, 255, 0.24);
+  background: rgba(255, 77, 109, 0.26);
   border-color: var(--cyan);
 }
 
 .btn.copied {
   border-color: var(--emerald);
   color: var(--emerald);
-  background: rgba(61, 230, 156, 0.14);
+  background: rgba(76, 230, 166, 0.14);
 }
 
 .full-width {
@@ -651,23 +651,23 @@ html, body {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
-  background: rgba(56, 232, 255, 0.16);
+  background: rgba(255, 77, 109, 0.16);
   color: var(--cyan);
-  border: 1px solid rgba(56, 232, 255, 0.45);
+  border: 1px solid rgba(255, 77, 109, 0.48);
   margin-bottom: 10px;
 }
 
 .body-copy {
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(226, 234, 252, 0.88);
+  color: rgba(248, 233, 238, 0.88);
 }
 
 .objective-list {
   margin: 16px 0 22px;
   padding: 12px 16px;
   border-radius: 10px;
-  background: rgba(7, 11, 26, 0.65);
+  background: rgba(17, 5, 9, 0.68);
   border: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 13px;
   line-height: 1.65;
@@ -695,7 +695,7 @@ html, body {
 }
 
 .celestial-dialog::backdrop {
-  background: rgba(4, 7, 18, 0.76);
+  background: rgba(10, 3, 6, 0.78);
   backdrop-filter: blur(5px);
 }
 
@@ -748,8 +748,8 @@ html, body {
 .level-card {
   padding: 14px 16px;
   border-radius: 12px;
-  background: rgba(11, 15, 38, 0.85);
-  border: 1px solid rgba(242, 193, 90, 0.28);
+  background: rgba(26, 9, 17, 0.88);
+  border: 1px solid rgba(234, 182, 150, 0.3);
   text-align: left;
   cursor: pointer;
   color: var(--silver);
@@ -798,7 +798,7 @@ html, body {
 }
 
 .manual-block {
-  background: rgba(7, 11, 26, 0.65);
+  background: rgba(17, 5, 9, 0.68);
   padding: 14px 16px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -839,7 +839,7 @@ html, body {
 }
 
 .setting-select {
-  background: rgba(7, 11, 26, 0.88);
+  background: rgba(17, 5, 9, 0.9);
   color: var(--silver);
   border: 1px solid var(--border-gold);
   border-radius: 8px;
@@ -870,8 +870,8 @@ html, body {
 
 #telescope-canvas, #astrolabe-canvas, #triangulation-canvas {
   border-radius: 12px;
-  border: 1px solid rgba(242, 193, 90, 0.35);
-  background: #060916;
+  border: 1px solid rgba(234, 182, 150, 0.36);
+  background: #100409;
   max-width: 100%;
   height: auto;
   touch-action: none;
@@ -908,8 +908,8 @@ html, body {
 }
 
 .readout-box {
-  background: rgba(7, 11, 26, 0.8);
-  border: 1px solid rgba(56, 232, 255, 0.32);
+  background: rgba(17, 5, 9, 0.84);
+  border: 1px solid rgba(255, 77, 109, 0.35);
   border-radius: 8px;
   padding: 8px 10px;
   font-size: 12px;
@@ -929,8 +929,8 @@ html, body {
   justify-content: space-between;
   padding: 5px 8px;
   border-radius: 6px;
-  background: rgba(56, 232, 255, 0.1);
-  border: 1px solid rgba(56, 232, 255, 0.24);
+  background: rgba(255, 77, 109, 0.12);
+  border: 1px solid rgba(255, 77, 109, 0.28);
 }
 
 .ring-controls {
@@ -946,7 +946,7 @@ html, body {
   gap: 6px;
   padding: 6px 8px;
   border-radius: 8px;
-  background: rgba(7, 11, 26, 0.65);
+  background: rgba(17, 5, 9, 0.68);
   border: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 12px;
   cursor: pointer;
@@ -954,7 +954,7 @@ html, body {
 
 .ring-row.active {
   border-color: var(--cyan);
-  background: rgba(56, 232, 255, 0.12);
+  background: rgba(255, 77, 109, 0.14);
 }
 
 .ring-row.aligned {
@@ -964,8 +964,8 @@ html, body {
 .mini-btn {
   padding: 4px 8px;
   border-radius: 6px;
-  border: 1px solid rgba(242, 193, 90, 0.4);
-  background: rgba(30, 36, 72, 0.9);
+  border: 1px solid rgba(234, 182, 150, 0.42);
+  background: rgba(54, 18, 32, 0.92);
   color: var(--gold);
   font-weight: 700;
   cursor: pointer;
@@ -975,13 +975,13 @@ html, body {
   font-size: 12px;
   padding: 7px 10px;
   border-radius: 8px;
-  background: rgba(255, 140, 58, 0.12);
-  border: 1px solid rgba(255, 140, 58, 0.35);
+  background: rgba(255, 150, 66, 0.14);
+  border: 1px solid rgba(255, 150, 66, 0.38);
 }
 
 .prereq-status.ready {
-  background: rgba(61, 230, 156, 0.12);
-  border-color: rgba(61, 230, 156, 0.4);
+  background: rgba(76, 230, 166, 0.14);
+  border-color: rgba(76, 230, 166, 0.42);
   color: var(--emerald);
 }
 
@@ -994,7 +994,7 @@ html, body {
 
 .summary-stats {
   text-align: left;
-  background: rgba(7, 11, 26, 0.72);
+  background: rgba(17, 5, 9, 0.74);
   border-radius: 10px;
   padding: 12px 14px;
   font-size: 13px;
@@ -1015,9 +1015,9 @@ html, body {
   border-radius: 12px;
   pointer-events: none;
   box-shadow:
-    0 0 0 9999px rgba(4, 7, 18, 0.78),
+    0 0 0 9999px rgba(10, 3, 6, 0.78),
     0 0 0 2px var(--cyan),
-    0 0 26px rgba(56, 232, 255, 0.48);
+    0 0 26px rgba(255, 77, 109, 0.5);
   transition:
     left 0.26s cubic-bezier(0.22, 1, 0.36, 1),
     top 0.26s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1033,7 +1033,7 @@ html, body {
   overflow-y: auto;
   padding: 16px 18px;
   border-radius: 14px;
-  background: rgba(11, 16, 42, 0.96);
+  background: rgba(26, 9, 17, 0.96);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-gold);
   box-shadow: 0 20px 54px rgba(0, 0, 0, 0.85);
@@ -1106,14 +1106,14 @@ html, body {
   height: 10px;
   padding: 0;
   border-radius: 999px;
-  border: 1px solid rgba(242, 193, 90, 0.45);
+  border: 1px solid rgba(234, 182, 150, 0.45);
   background: rgba(255, 255, 255, 0.12);
   cursor: pointer;
   transition: width 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
 .briefing-dot.done {
-  background: rgba(61, 230, 156, 0.65);
+  background: rgba(76, 230, 166, 0.65);
   border-color: var(--emerald);
 }
 

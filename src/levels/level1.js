@@ -11,10 +11,10 @@ export const LEVEL_1 = {
   difficulty: 'Easy',
   dawnDuration: 240,
   theme: {
-    skyTop: '#070b1a',
-    skyMid: '#151c42',
-    skyHorizon: '#2a2458',
-    cloudColor: 'rgba(130, 150, 220, 0.16)',
+    skyTop: '#110509',
+    skyMid: '#2a0b17',
+    skyHorizon: '#4f1526',
+    cloudColor: 'rgba(215, 110, 130, 0.16)',
     architecture: 'marble',
   },
   description:
@@ -61,7 +61,7 @@ export const LEVEL_1 = {
   ],
 
   emitters: [
-    { id: 'l1_em1', x: 610, y: 520, angleDeg: 0, color: '#38e8ff', active: true },
+    { id: 'l1_em1', x: 610, y: 520, angleDeg: 0, color: '#ff4d6d', active: true },
   ],
 
   mirrors: [
@@ -69,7 +69,7 @@ export const LEVEL_1 = {
   ],
 
   apertures: [
-    { id: 'l1_ap1', label: 'Zenith Prism Receptor', x: 920, y: 350, radius: 22, requiredColor: '#38e8ff' },
+    { id: 'l1_ap1', label: 'Zenith Prism Receptor', x: 920, y: 350, radius: 22, requiredColor: '#ff4d6d' },
   ],
 
   blockers: [],
@@ -97,8 +97,8 @@ export const LEVEL_1 = {
     requiredBearings: 3,
     triangulationTarget: { x: 0, y: -110, toleranceRadius: 48 },
     rings: [
-      { id: 'outer', name: 'Outer Ecliptic Ring', initialDeg: 0, targetDeg: 45, toleranceDeg: 8, stepDeg: 15, color: '#f2c15a' },
-      { id: 'inner', name: 'Inner Stellar Ring', initialDeg: 270, targetDeg: 120, toleranceDeg: 8, stepDeg: 15, color: '#38e8ff' },
+      { id: 'outer', name: 'Outer Ecliptic Ring', initialDeg: 0, targetDeg: 45, toleranceDeg: 8, stepDeg: 15, color: '#eab696' },
+      { id: 'inner', name: 'Inner Stellar Ring', initialDeg: 270, targetDeg: 120, toleranceDeg: 8, stepDeg: 15, color: '#ff4d6d' },
     ],
   },
 

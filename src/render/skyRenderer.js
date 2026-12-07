@@ -28,7 +28,7 @@ const BG_STARS = Array.from({ length: 150 }, (_, i) => ({
   r: 0.8 + ((i * 19) % 10) * 0.16,
   phase: (i * 0.73) % (Math.PI * 2),
   speed: 1.2 + (i % 5) * 0.45,
-  tint: i % 7 === 0 ? '#38e8ff' : i % 11 === 0 ? '#f2c15a' : '#e2eafc',
+  tint: i % 7 === 0 ? '#ff4d6d' : i % 11 === 0 ? '#eab696' : '#f8e9ee',
 }));
 
 export function renderSkyAndBackground(ctx, session) {
@@ -45,15 +45,15 @@ export function renderSkyAndBackground(ctx, session) {
 
   if (dawn > 0.35) {
     const t = Math.min(1, (dawn - 0.35) / 0.4);
-    topCol = lerpColor(theme.skyTop, '#16123a', t);
-    midCol = lerpColor(theme.skyMid, '#3c2564', t);
-    horCol = lerpColor(theme.skyHorizon, '#b44c54', t);
+    topCol = lerpColor(theme.skyTop, '#240814', t);
+    midCol = lerpColor(theme.skyMid, '#581529', t);
+    horCol = lerpColor(theme.skyHorizon, '#b83244', t);
   }
   if (dawn > 0.75) {
     const t = Math.min(1, (dawn - 0.75) / 0.25);
-    topCol = lerpColor(topCol, '#2d2458', t);
-    midCol = lerpColor(midCol, '#7c3f58', t);
-    horCol = lerpColor(horCol, '#ff9f4a', t);
+    topCol = lerpColor(topCol, '#3b1120', t);
+    midCol = lerpColor(midCol, '#8c2838', t);
+    horCol = lerpColor(horCol, '#ff9642', t);
   }
 
   const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
@@ -76,26 +76,26 @@ export function renderSkyAndBackground(ctx, session) {
   }
   ctx.globalAlpha = 1;
 
-  // 3. Eclipsed Sun / Celestial Moon Corona
+  // 3. Blood Moon / Eclipsed Sun Corona
   const sunX = W * 0.78 - camX * 0.04;
   const sunY = lerp(130, 310, dawn * 0.6);
   const coronaGrad = ctx.createRadialGradient(sunX, sunY, 22, sunX, sunY, 130);
-  coronaGrad.addColorStop(0, dawn > 0.65 ? 'rgba(255, 160, 75, 0.55)' : 'rgba(124, 92, 191, 0.4)');
-  coronaGrad.addColorStop(0.45, 'rgba(242, 193, 90, 0.14)');
-  coronaGrad.addColorStop(1, 'rgba(7, 11, 26, 0)');
+  coronaGrad.addColorStop(0, dawn > 0.65 ? 'rgba(255, 150, 66, 0.6)' : 'rgba(255, 77, 109, 0.48)');
+  coronaGrad.addColorStop(0.45, 'rgba(234, 182, 150, 0.16)');
+  coronaGrad.addColorStop(1, 'rgba(17, 5, 9, 0)');
   ctx.fillStyle = coronaGrad;
   ctx.beginPath();
   ctx.arc(sunX, sunY, 130, 0, Math.PI * 2);
   ctx.fill();
 
-  // Eclipse ring & dark lunar disc
-  ctx.strokeStyle = dawn > 0.7 ? '#ff8c3a' : '#f2c15a';
-  ctx.lineWidth = 2.4;
+  // Blood Moon eclipse ring & dark lunar disc
+  ctx.strokeStyle = dawn > 0.7 ? '#ff9642' : '#ff4d6d';
+  ctx.lineWidth = 2.6;
   ctx.beginPath();
   ctx.arc(sunX, sunY, 34, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = '#090b1d';
+  ctx.fillStyle = '#120408';
   ctx.beginPath();
   ctx.arc(sunX, sunY, 31, 0, Math.PI * 2);
   ctx.fill();
@@ -103,12 +103,12 @@ export function renderSkyAndBackground(ctx, session) {
   // 4. Distant Ancient Observatory Dome Silhouettes & Orbital Rings
   ctx.save();
   const paraX = -camX * 0.18;
-  ctx.strokeStyle = 'rgba(242, 193, 90, 0.12)';
+  ctx.strokeStyle = 'rgba(234, 182, 150, 0.14)';
   ctx.lineWidth = 1.5;
   for (let i = 0; i < 3; i++) {
     const dx = ((i * 580 + paraX + 260) % (W + 400)) - 150;
     const dy = H - 140;
-    ctx.fillStyle = 'rgba(12, 15, 38, 0.55)';
+    ctx.fillStyle = 'rgba(20, 6, 12, 0.62)';
     ctx.beginPath();
     ctx.arc(dx, dy, 130, Math.PI, 0);
     ctx.lineTo(dx + 130, H);

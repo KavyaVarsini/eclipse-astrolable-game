@@ -45,7 +45,7 @@ export function renderWorldOverlay(ctx, session) {
     const x = Math.max(12, Math.min(LOGICAL_VIEWPORT.width - w - 12, sx - w * 0.5));
     const y = Math.max(66, sy);
 
-    ctx.fillStyle = 'rgba(10, 14, 34, 0.88)';
+    ctx.fillStyle = 'rgba(24, 8, 15, 0.90)';
     ctx.strokeStyle = PALETTE.electricCyan;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -72,7 +72,7 @@ export function renderWorldOverlay(ctx, session) {
     const intensity = Math.min(0.75, session.player.umbraExposure * 1.4 + session.player.penumbraExposure * 0.28);
     const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.25, W * 0.5, H * 0.5, W * 0.7);
     vig.addColorStop(0, 'rgba(0,0,0,0)');
-    vig.addColorStop(1, session.player.umbraExposure > 0 ? `rgba(255, 59, 92, ${intensity})` : `rgba(44, 22, 84, ${intensity})`);
+    vig.addColorStop(1, session.player.umbraExposure > 0 ? `rgba(255, 31, 68, ${intensity})` : `rgba(72, 14, 34, ${intensity})`);
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
@@ -178,7 +178,7 @@ function renderOffscreenObjectivePointer(ctx, session) {
   const lx = clamp(px - tw * 0.5, 10, W - tw - 10);
   const ly = py > H - 90 ? py - 34 : py + 16;
 
-  ctx.fillStyle = 'rgba(9, 13, 33, 0.88)';
+  ctx.fillStyle = 'rgba(17, 5, 9, 0.9)';
   ctx.strokeStyle = target.color;
   ctx.lineWidth = 1.25;
   ctx.beginPath();
@@ -201,9 +201,9 @@ function renderVictoryCinematic(ctx, t) {
 
   // Celestial radiance overlay
   const rad = ctx.createRadialGradient(W * 0.5, H * 0.42, 10, W * 0.5, H * 0.42, 480 * p + 60);
-  rad.addColorStop(0, `rgba(242, 193, 90, ${0.42 * p})`);
-  rad.addColorStop(0.5, `rgba(56, 232, 255, ${0.22 * p})`);
-  rad.addColorStop(1, 'rgba(7, 11, 26, 0)');
+  rad.addColorStop(0, `rgba(234, 182, 150, ${0.42 * p})`);
+  rad.addColorStop(0.5, `rgba(255, 77, 109, ${0.24 * p})`);
+  rad.addColorStop(1, 'rgba(17, 5, 9, 0)');
   ctx.fillStyle = rad;
   ctx.fillRect(0, 0, W, H);
 

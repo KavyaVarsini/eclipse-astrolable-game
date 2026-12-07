@@ -1,4 +1,4 @@
-const CACHE_NAME = 'g1721-astrolabe-v5';
+const CACHE_NAME = 'g1721-astrolabe-v6';
 
 const APP_SHELL = [
   './',

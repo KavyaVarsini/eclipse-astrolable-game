@@ -12,10 +12,10 @@ export const LEVEL_3 = {
   difficulty: 'Hard',
   dawnDuration: 360,
   theme: {
-    skyTop: '#050614',
-    skyMid: '#180f38',
-    skyHorizon: '#351548',
-    cloudColor: 'rgba(110, 70, 180, 0.2)',
+    skyTop: '#0d0307',
+    skyMid: '#260814',
+    skyHorizon: '#4a1122',
+    cloudColor: 'rgba(180, 70, 95, 0.2)',
     architecture: 'labyrinth',
   },
   description:
@@ -91,8 +91,8 @@ export const LEVEL_3 = {
   ],
 
   emitters: [
-    { id: 'l3_em_cyan', x: 1190, y: 545, angleDeg: 0, color: '#38e8ff', active: true },
-    { id: 'l3_em_gold', x: 1680, y: 380, angleDeg: 180, color: '#f2c15a', active: false, requiresSubAstrolabe: true },
+    { id: 'l3_em_cyan', x: 1190, y: 545, angleDeg: 0, color: '#ff4d6d', active: true },
+    { id: 'l3_em_gold', x: 1680, y: 380, angleDeg: 180, color: '#eab696', active: false, requiresSubAstrolabe: true },
   ],
 
   mirrors: [
@@ -102,8 +102,8 @@ export const LEVEL_3 = {
   ],
 
   apertures: [
-    { id: 'l3_ap_cyan', label: 'Cyan Labyrinth Core', x: 1690, y: 700, radius: 22, requiredColor: '#38e8ff' },
-    { id: 'l3_ap_gold', label: 'Solar Zenith Core', x: 1380, y: 240, radius: 22, requiredColor: '#f2c15a' },
+    { id: 'l3_ap_cyan', label: 'Crimson Labyrinth Core', x: 1690, y: 700, radius: 22, requiredColor: '#ff4d6d' },
+    { id: 'l3_ap_gold', label: 'Solar Zenith Core', x: 1380, y: 240, radius: 22, requiredColor: '#eab696' },
   ],
 
   blockers: [
@@ -160,8 +160,8 @@ export const LEVEL_3 = {
     requiredBearings: 0,
     triangulationTarget: { x: 0, y: 0, toleranceRadius: 999 },
     rings: [
-      { id: 'conduit_a', name: 'Conduit Outer', initialDeg: 0, targetDeg: 60, toleranceDeg: 8, stepDeg: 15, color: '#f2c15a' },
-      { id: 'conduit_b', name: 'Conduit Inner', initialDeg: 90, targetDeg: 240, toleranceDeg: 8, stepDeg: 15, color: '#38e8ff' },
+      { id: 'conduit_a', name: 'Conduit Outer', initialDeg: 0, targetDeg: 60, toleranceDeg: 8, stepDeg: 15, color: '#eab696' },
+      { id: 'conduit_b', name: 'Conduit Inner', initialDeg: 90, targetDeg: 240, toleranceDeg: 8, stepDeg: 15, color: '#ff4d6d' },
     ],
   },
 
@@ -174,9 +174,9 @@ export const LEVEL_3 = {
     requiredBearings: 3,
     triangulationTarget: { x: 20, y: -115, toleranceRadius: 48 },
     rings: [
-      { id: 'outer', name: 'Umbra Outer Ring', initialDeg: 30, targetDeg: 135, toleranceDeg: 8, stepDeg: 15, color: '#f2c15a' },
-      { id: 'middle', name: 'Dome Azimuth Ring', initialDeg: 180, targetDeg: 270, toleranceDeg: 8, stepDeg: 15, color: '#9c7cff' },
-      { id: 'inner', name: 'Zenith Core Ring', initialDeg: 315, targetDeg: 45, toleranceDeg: 8, stepDeg: 15, color: '#38e8ff' },
+      { id: 'outer', name: 'Umbra Outer Ring', initialDeg: 30, targetDeg: 135, toleranceDeg: 8, stepDeg: 15, color: '#eab696' },
+      { id: 'middle', name: 'Dome Azimuth Ring', initialDeg: 180, targetDeg: 270, toleranceDeg: 8, stepDeg: 15, color: '#c95b7b' },
+      { id: 'inner', name: 'Zenith Core Ring', initialDeg: 315, targetDeg: 45, toleranceDeg: 8, stepDeg: 15, color: '#ff4d6d' },
     ],
   },
 

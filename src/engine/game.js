@@ -198,7 +198,7 @@ export class GameSession {
         const ap = this.apertures.find((a) => a.id === apId);
         if (ap) {
           this.score += SCORING.apertureActivated;
-          this.particles.emitBurst(ap.x, ap.y, '#38e8ff', 22, 160);
+          this.particles.emitBurst(ap.x, ap.y, '#ff4d6d', 22, 160);
           this.audio?.playRayActivate();
           this.showToast(`Optical Aperture Activated: ${ap.label} (+${SCORING.apertureActivated})`, 2.5);
         }
@@ -368,7 +368,7 @@ export class GameSession {
         if (!cp.activated) {
           cp.activated = true;
           this.audio?.playCheckpoint();
-          this.particles.emitBurst(cp.x, cp.y - 20, '#f2c15a', 18, 120);
+          this.particles.emitBurst(cp.x, cp.y - 20, '#eab696', 18, 120);
           this.showToast('Celestial Checkpoint Activated', 2.0);
         }
       }
@@ -380,7 +380,7 @@ export class GameSession {
         frag.collected = true;
         this.score += SCORING.starFragment;
         this.audio?.playFragment();
-        this.particles.emitBurst(frag.x, frag.y, '#f2c15a', 20, 140);
+        this.particles.emitBurst(frag.x, frag.y, '#eab696', 20, 140);
         this.showToast(`Star-Chart Fragment: ${frag.clueName} (+${SCORING.starFragment})`, 3.0);
       }
     }
@@ -541,7 +541,7 @@ export class GameSession {
         this.particles.emitBurst(
           this.config.astrolabePos.x,
           this.config.astrolabePos.y - 40,
-          '#f2c15a',
+          '#eab696',
           36,
           200
         );
@@ -576,7 +576,7 @@ export class GameSession {
     const safetyBonus = this.umbraHits === 0 ? SCORING.noHazardPenaltyBonus : 0;
     this.score += SCORING.levelBaseClear + timeBonus + safetyBonus;
 
-    this.particles.emitBurst(this.beacon.x, this.beacon.y - 30, '#38e8ff', 42, 230);
+    this.particles.emitBurst(this.beacon.x, this.beacon.y - 30, '#ff4d6d', 42, 230);
 
     if (this.config.id === 4) {
       this.state = GAME_STATES.VICTORY_CINEMATIC;

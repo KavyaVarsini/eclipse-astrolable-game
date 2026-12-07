@@ -3,18 +3,18 @@
  */
 
 export const PALETTE = {
-  midnightNavy: '#070b1a',
-  deepIndigo: '#131636',
-  celestialPurple: '#2c1f54',
-  softViolet: '#7c5cbf',
-  electricCyan: '#38e8ff',
-  moonlightSilver: '#e2eafc',
-  antiqueGold: '#f2c15a',
-  solarAmber: '#ff8c3a',
-  crimsonUmbra: '#ff3b5c',
-  emeraldValid: '#3de69c',
-  stoneLight: '#8c94b8',
-  stoneDark: '#262b4a',
+  midnightNavy: '#110509',
+  deepIndigo: '#240a14',
+  celestialPurple: '#4b1224',
+  softViolet: '#c95b7b',
+  electricCyan: '#ff4d6d',
+  moonlightSilver: '#f8e9ee',
+  antiqueGold: '#eab696',
+  solarAmber: '#ff9642',
+  crimsonUmbra: '#ff1f44',
+  emeraldValid: '#4ce6a6',
+  stoneLight: '#a68492',
+  stoneDark: '#2e1824',
 };
 
 export const PHYSICS = {

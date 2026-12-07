@@ -21,16 +21,16 @@ export class MenuBackground {
     const H = canvas.height;
 
     const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, '#050816');
-    grad.addColorStop(0.55, '#17153d');
-    grad.addColorStop(1, '#2b1b4d');
+    grad.addColorStop(0, '#0c0307');
+    grad.addColorStop(0.55, '#290915');
+    grad.addColorStop(1, '#4a1223');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
     // Twinkling stars
     for (const s of this.stars) {
       ctx.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(t * s.speed + s.phase));
-      ctx.fillStyle = s.r > 2 ? '#38e8ff' : '#e2eafc';
+      ctx.fillStyle = s.r > 2 ? '#ff4d6d' : '#f8e9ee';
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
@@ -43,7 +43,7 @@ export class MenuBackground {
     for (let i = 0; i < 4; i++) {
       ctx.save();
       ctx.rotate(t * (0.08 + i * 0.04) * (i % 2 === 0 ? 1 : -1));
-      ctx.strokeStyle = i % 2 === 0 ? 'rgba(242, 193, 90, 0.2)' : 'rgba(56, 232, 255, 0.16)';
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(234, 182, 150, 0.22)' : 'rgba(255, 77, 109, 0.18)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(0, 0, 140 + i * 70, 0, Math.PI * 2);
@@ -63,7 +63,7 @@ export class MenuBackground {
     ctx.restore();
 
     // Observatory dome silhouette
-    ctx.fillStyle = 'rgba(7, 10, 24, 0.85)';
+    ctx.fillStyle = 'rgba(14, 4, 8, 0.88)';
     ctx.beginPath();
     ctx.moveTo(0, H);
     ctx.lineTo(0, H - 90);

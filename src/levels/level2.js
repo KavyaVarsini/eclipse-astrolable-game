@@ -11,10 +11,10 @@ export const LEVEL_2 = {
   difficulty: 'Medium',
   dawnDuration: 300,
   theme: {
-    skyTop: '#0a0920',
-    skyMid: '#1f1646',
-    skyHorizon: '#3c2159',
-    cloudColor: 'rgba(155, 115, 220, 0.18)',
+    skyTop: '#13050a',
+    skyMid: '#310d1b',
+    skyHorizon: '#5e1a2b',
+    cloudColor: 'rgba(225, 120, 125, 0.18)',
     architecture: 'shattered',
   },
   description:
@@ -79,7 +79,7 @@ export const LEVEL_2 = {
   ],
 
   emitters: [
-    { id: 'l2_em1', x: 930, y: 415, angleDeg: 0, color: '#38e8ff', active: true },
+    { id: 'l2_em1', x: 930, y: 415, angleDeg: 0, color: '#ff4d6d', active: true },
   ],
 
   mirrors: [
@@ -88,7 +88,7 @@ export const LEVEL_2 = {
   ],
 
   apertures: [
-    { id: 'l2_ap1', label: 'Shattered Bridge Receptor', x: 1490, y: 550, radius: 22, requiredColor: '#38e8ff' },
+    { id: 'l2_ap1', label: 'Shattered Bridge Receptor', x: 1490, y: 550, radius: 22, requiredColor: '#ff4d6d' },
   ],
 
   blockers: [],
@@ -128,9 +128,9 @@ export const LEVEL_2 = {
     requiredBearings: 3,
     triangulationTarget: { x: 0, y: -110, toleranceRadius: 48 },
     rings: [
-      { id: 'outer', name: 'Outer Ecliptic Ring', initialDeg: 180, targetDeg: 90, toleranceDeg: 8, stepDeg: 15, color: '#f2c15a' },
-      { id: 'middle', name: 'Lunar Azimuth Ring', initialDeg: 45, targetDeg: 210, toleranceDeg: 8, stepDeg: 15, color: '#9c7cff' },
-      { id: 'inner', name: 'Inner Stellar Ring', initialDeg: 120, targetDeg: 330, toleranceDeg: 8, stepDeg: 15, color: '#38e8ff' },
+      { id: 'outer', name: 'Outer Ecliptic Ring', initialDeg: 180, targetDeg: 90, toleranceDeg: 8, stepDeg: 15, color: '#eab696' },
+      { id: 'middle', name: 'Lunar Azimuth Ring', initialDeg: 45, targetDeg: 210, toleranceDeg: 8, stepDeg: 15, color: '#c95b7b' },
+      { id: 'inner', name: 'Inner Stellar Ring', initialDeg: 120, targetDeg: 330, toleranceDeg: 8, stepDeg: 15, color: '#ff4d6d' },
     ],
   },
 

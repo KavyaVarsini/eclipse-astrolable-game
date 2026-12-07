@@ -14,7 +14,7 @@ export class ParticleSystem {
         vx: (Math.random() - 0.5) * 14,
         vy: -6 - Math.random() * 14,
         alpha: 0.25 + Math.random() * 0.55,
-        color: Math.random() > 0.45 ? '#38e8ff' : '#f2c15a',
+        color: Math.random() > 0.45 ? '#ff4d6d' : '#eab696',
       });
     }
   }

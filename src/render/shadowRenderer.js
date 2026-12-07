@@ -25,8 +25,8 @@ export function renderShadows(ctx, session) {
     }
 
     if (zone.state === 'penumbra') {
-      ctx.fillStyle = 'rgba(48, 22, 84, 0.48)';
-      ctx.strokeStyle = 'rgba(156, 124, 255, 0.55)';
+      ctx.fillStyle = 'rgba(64, 14, 30, 0.52)';
+      ctx.strokeStyle = 'rgba(201, 91, 123, 0.6)';
       ctx.lineWidth = 2;
       _traceShape(ctx, zone);
       ctx.fill();
@@ -34,22 +34,22 @@ export function renderShadows(ctx, session) {
 
       // Animated diagonal eclipse shimmer
       ctx.globalAlpha = 0.16;
-      ctx.fillStyle = '#9c7cff';
+      ctx.fillStyle = '#c95b7b';
       const offset = (elapsed * 24) % 24;
       if (zone.shape === 'rect') {
         ctx.fillRect(zone.curX + offset * 0.4, zone.curY, Math.max(8, zone.w - 16), 4);
       }
     } else if (zone.state === 'umbra') {
-      // Deep obsidian-crimson umbra core with solar amber rim
-      ctx.fillStyle = 'rgba(8, 5, 18, 0.84)';
+      // Deep obsidian-void umbra core with molten ember rim
+      ctx.fillStyle = 'rgba(4, 1, 3, 0.88)';
       _traceShape(ctx, zone);
       ctx.fill();
 
-      ctx.strokeStyle = '#ff3b5c';
+      ctx.strokeStyle = '#ff1f44';
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(255, 140, 58, 0.7)';
+      ctx.strokeStyle = 'rgba(255, 150, 66, 0.78)';
       ctx.lineWidth = 1.4;
       ctx.setLineDash([10, 6]);
       ctx.stroke();

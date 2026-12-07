@@ -57,7 +57,7 @@ export function renderCharacter(ctx, player) {
   }
 
   // Legs
-  ctx.strokeStyle = '#1b2040';
+  ctx.strokeStyle = '#260b16';
   ctx.lineWidth = 4.5;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -69,7 +69,7 @@ export function renderCharacter(ctx, player) {
 
   // Flowing Celestial Cloak
   const capeWave = Math.sin(t * 8) * (player.animState === 'run' ? 5 : 2.5);
-  ctx.fillStyle = '#2c1f54';
+  ctx.fillStyle = '#5c1428';
   ctx.beginPath();
   ctx.moveTo(-4, -34);
   ctx.lineTo(-15 - Math.abs(stride) * 0.4, -10 + capeWave);
@@ -82,7 +82,7 @@ export function renderCharacter(ctx, player) {
   ctx.stroke();
 
   // Cartographer Tunic & Brass Satchel
-  ctx.fillStyle = '#1a274d';
+  ctx.fillStyle = '#330d1d';
   ctx.fillRect(-7, -33, 14, 19);
   ctx.strokeStyle = PALETTE.antiqueGold;
   ctx.lineWidth = 2;

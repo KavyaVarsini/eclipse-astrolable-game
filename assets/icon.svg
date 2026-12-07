@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <radialGradient id="bg" cx="50%" cy="45%" r="65%">
-      <stop offset="0%" stop-color="#18204d" />
-      <stop offset="100%" stop-color="#070b1a" />
+      <stop offset="0%" stop-color="#360e1c" />
+      <stop offset="100%" stop-color="#110509" />
     </radialGradient>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f2c15a" stop-opacity="0.45" />
-      <stop offset="60%" stop-color="#38e8ff" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#070b1a" stop-opacity="0" />
+      <stop offset="0%" stop-color="#eab696" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#ff4d6d" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#110509" stop-opacity="0" />
     </radialGradient>
   </defs>
   <rect width="512" height="512" rx="108" fill="url(#bg)" />
   <circle cx="256" cy="256" r="220" fill="url(#glow)" />
-  <line x1="256" y1="36" x2="256" y2="476" stroke="#e2eafc" stroke-opacity="0.22" stroke-width="3" />
-  <line x1="36" y1="256" x2="476" y2="256" stroke="#e2eafc" stroke-opacity="0.22" stroke-width="3" />
-  <circle cx="256" cy="256" r="192" fill="none" stroke="#f2c15a" stroke-width="10" stroke-dasharray="22 14" />
-  <circle cx="256" cy="256" r="142" fill="none" stroke="#38e8ff" stroke-width="9" />
-  <circle cx="256" cy="256" r="90" fill="#090c1f" stroke="#ff8c3a" stroke-width="9" />
-  <circle cx="256" cy="64" r="14" fill="#f2c15a" />
-  <circle cx="398" cy="256" r="12" fill="#38e8ff" />
-  <circle cx="256" cy="166" r="10" fill="#ff8c3a" />
-  <circle cx="256" cy="256" r="28" fill="#f2c15a" />
-  <circle cx="256" cy="256" r="12" fill="#fff7dc" />
+  <line x1="256" y1="36" x2="256" y2="476" stroke="#f8e9ee" stroke-opacity="0.22" stroke-width="3" />
+  <line x1="36" y1="256" x2="476" y2="256" stroke="#f8e9ee" stroke-opacity="0.22" stroke-width="3" />
+  <circle cx="256" cy="256" r="192" fill="none" stroke="#eab696" stroke-width="10" stroke-dasharray="22 14" />
+  <circle cx="256" cy="256" r="142" fill="none" stroke="#ff4d6d" stroke-width="9" />
+  <circle cx="256" cy="256" r="90" fill="#14040a" stroke="#ff9642" stroke-width="9" />
+  <circle cx="256" cy="64" r="14" fill="#eab696" />
+  <circle cx="398" cy="256" r="12" fill="#ff4d6d" />
+  <circle cx="256" cy="166" r="10" fill="#ff9642" />
+  <circle cx="256" cy="256" r="28" fill="#eab696" />
+  <circle cx="256" cy="256" r="12" fill="#fff2ec" />
 </svg>
