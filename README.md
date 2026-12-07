@@ -21,6 +21,13 @@ Long ago, four ancient celestial observatories monitored the movement of stars a
 4. **Act IV – The Eclipse Sanctuary (Expert / Final Stage)**  
    The grand celestial sanctuary combining three telescope stations, a four-mirror twin-beam constellation array, rapid crumbling sky-bridges, sweeping solar eclipses, and a **two-stage, 4-ring Grand Eclipse Astrolabe** culminating in the constellation restoration finale.
 
+## Key Features & Polish
+
+- **5-Step Pre-Game Site Briefing:** Interactive spotlight tutorial introducing the live HUD, Dawn Countdown, telemetry, observatory floor, and controls before gameplay starts (replayable from Intro, Pause, or Settings).
+- **Interactive Observatory Minimap (`M` / `🗺`):** Toggleable live map showing platforms, moving lifts, crumbling tiles, ladders, camera viewport, uncollected Star-Chart Fragments, Telescopes, Mirrors, Astrolabes, Checkpoints, Beacon, and your position.
+- **Off-Screen Objective Pointers:** Pulsing directional edge chevrons guide you toward the next active objective whenever it lies outside the camera viewport.
+- **Mobile-Ready & Installable PWA:** Responsive portrait/landscape HUD, multi-touch D-Pad and action buttons, pointer-friendly Telescope/Astrolabe controls, Fullscreen toggles, `manifest.webmanifest`, offline-ready `sw.js`, and an Android/Chrome **Install App** prompt.
+
 ## Controls
 
 | Key / Input | Action |
@@ -31,7 +38,8 @@ Long ago, four ancient celestial observatories monitored the movement of stars a
 | `E` | Interact (Telescope, Astrolabe, Mirror snap, Control Beacon) |
 | `Q` / `R` | Rotate nearby Optical Mirrors or Astrolabe Rings |
 | `1` – `4` | Select Astrolabe Ring (inside Astrolabe Console) |
-| `Mouse` | Aim Telescope reticle, drag Astrolabe rings, or click to aim mirrors |
+| `M` | Toggle Interactive Observatory Minimap |
+| `Mouse` / `Touch` | Aim Telescope reticle, drag Astrolabe rings, click/tap to aim mirrors, or use on-screen mobile controls |
 | `Esc` | Exit instrument view / Pause |
 
 ## Installation & Local Execution
@@ -57,23 +65,26 @@ Requires Node.js v20+ (verified on v25.6.1):
 npm test
 ```
 
-The test suite verifies character physics, 2.0-second crumbling floor tile timers, moving platform carry, optical ray-mirror reflection math, star-bearing triangulation convergence, oscillating umbra/penumbra cycles, dawn timer failure, and end-to-end puzzle solvability across all four levels.
+The test suite (25 tests across 10 suites) verifies character physics, 2.0-second crumbling floor tile timers, moving platform carry, optical ray-mirror reflection math, star-bearing triangulation convergence, oscillating umbra/penumbra cycles, dawn timer failure, end-to-end puzzle solvability across all four levels, Site Briefing state/steps, virtual touch input, off-screen objective pointers, interactive minimap rendering, and PWA manifest/icon/app-shell integrity.
 
 ## Project Structure
 
 ```text
 g1721-eclipse-astrolabe/
-├── index.html              # Responsive viewport, HUD, and native <dialog> instrument interfaces
+├── index.html              # Responsive viewport, HUD, minimap, touch controls, and <dialog> modals
+├── manifest.webmanifest    # Installable PWA manifest
+├── sw.js                   # Network-first service worker for offline app-shell caching
 ├── package.json
 ├── README.md
 ├── .gitignore
-├── styles/main.css         # Celestial navy/gold/cyan UI styling
+├── assets/                 # Custom game logo (SVG/PNG) and PWA icons (192px, 512px, SVG)
+├── styles/main.css         # Responsive celestial navy/gold/cyan UI styling
 ├── src/
-│   ├── main.js             # Game loop, screen management, input & audio wiring
+│   ├── main.js             # Game loop, screen management, fullscreen, PWA, input & audio wiring
 │   ├── core/               # Constants, 2D vector/ray/triangulation math, input, Web Audio synth, save storage
 │   ├── engine/             # Physics, optical ray-tracing, astrolabe solver, shadow cycles, particles, session
 │   ├── levels/             # Configurations for all 4 observatories
-│   ├── render/             # Sky/dawn, world architecture, optics, shadows, character animations, overlays
-│   └── ui/                 # Animated menu background, HUD updater, telescope & astrolabe UIs
+│   ├── render/             # Sky/dawn, world architecture, optics, shadows, character animations, overlays/pointers
+│   └── ui/                 # Menu background, HUD, telescope/astrolabe UIs, minimap, briefing, touch & PWA install
 └── tests/                  # Automated Node unit & level verification tests
 ```
