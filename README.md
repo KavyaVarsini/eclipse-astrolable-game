@@ -2,6 +2,14 @@
   <img src="assets/logo.png" alt="G1721 – Eclipse Astrolabe Logo" width="760" />
 </p>
 
+<p align="center">
+  <a href="https://g1721-eclipse-astrolable-game.vercel.app"><strong>▶ Play Live on Vercel</strong></a> ·
+  <span>HTML5 Canvas</span> ·
+  <span>ES Modules</span> ·
+  <span>Installable PWA</span> ·
+  <span>MIT License</span>
+</p>
+
 # G1721 – Eclipse Astrolabe
 
 A 2D celestial exploration, optical mirror, star-bearing triangulation, and astronomical puzzle game built from scratch with HTML5, CSS3, ES Modules JavaScript, and HTML5 Canvas.
@@ -29,6 +37,13 @@ Long ago, four ancient celestial observatories monitored the movement of stars a
 - **Shareable Victory Summary Card (`Copy Result`):** One-click clipboard summary on Level Complete and Final Victory modals featuring Observatory name, `★` rating, Score, Dawn Time Left, Star Charts, and Umbra Hits.
 - **Mobile-Ready & Installable PWA:** Responsive portrait/landscape HUD, multi-touch D-Pad and action buttons with customizable **Touch Button Size / Opacity**, smoother **Auto-Climb Ladders**, pointer-friendly Telescope/Astrolabe controls, Fullscreen toggles, `manifest.webmanifest`, offline-ready `sw.js`, and an Android/Chrome **Install App** prompt.
 
+## Core Mechanics & Instruments
+
+- **Telescope Star Triangulation:** Aim across the sky dome and record **3 intersecting star bearings** to lock target coordinates on the triangulation chart.
+- **Optical Mirrors & Prism Apertures:** Rotate mirrors (`Q` / `R`, `E` for +15° snap, or pointer aim) to bounce spectral beams into crystal receptors while avoiding solid blockers.
+- **Eclipse Astrolabe Console:** Once triangulation and optics are ready, align concentric brass rings (2 to 4 rings, plus two-stage calibration in Act IV) and press **Engage Alignment**, then activate the **Control Beacon**.
+- **Hazards & Dawn Timer:** **Crumbling floor tiles** collapse **2.0 seconds** after being stepped on (and reform after 6.5s); **Penumbra** slows movement, **Solar Umbra** strikes after an amber warning, and reaching `00:00` on the **Dawn Countdown** ends the run.
+
 ## Controls
 
 | Key / Input | Action |
@@ -43,6 +58,26 @@ Long ago, four ancient celestial observatories monitored the movement of stars a
 | `Mouse` / `Touch` | Aim Telescope reticle, drag Astrolabe rings, click/tap to aim mirrors, or use on-screen mobile controls |
 | `Esc` | Exit instrument view / Pause |
 
+## Audio & Settings
+
+All preferences and progress (`unlockedLevel`, `bestScores`, `bestStars`) persist automatically in browser `localStorage`:
+
+| Setting | Options / Range | Purpose |
+| :--- | :--- | :--- |
+| **Master / Music / SFX Volume** | `0% – 100%` + `Mute All` | Adjust synthesized Web Audio music and SFX |
+| **Touch Controls** | `Auto` / `Always On` / `Off` | Show on-screen D-Pad & action buttons |
+| **Touch Button Size** | `75% – 135%` | Scale mobile D-Pad and action cluster |
+| **Touch Opacity** | `35% – 100%` | Adjust on-screen control transparency |
+| **Auto-Climb Ladders** | `On` / `Off` | Automatically catch ladders mid-air and center while climbing |
+| **Always Show Site Briefing** | `On` / `Off` | Replay the 5-step spotlight tutorial before every launch |
+| **Display Mode** | `Enter / Exit Fullscreen` | Toggle fullscreen play on desktop and Android |
+
+## Installing as a Mobile App (PWA)
+
+- **Android / Chrome:** Tap **⬇ Install App** on the Main Menu (or choose **Install app** from the browser menu).
+- **iOS Safari:** Tap **Share → Add to Home Screen** for a standalone fullscreen launch.
+- **Offline Support:** Powered by [manifest.webmanifest](manifest.webmanifest) and [sw.js](sw.js) with network-first caching.
+
 ## Installation & Local Execution
 
 No build tools or external dependencies are required—only a modern browser and Python 3 or Node.js.
@@ -53,7 +88,8 @@ cd g1721-eclipse-astrolabe
 
 # 2. Start a local static web server (ES modules require HTTP)
 npm start
-# or: python3 -m http.server 8080
+# macOS/Linux: python3 -m http.server 8080
+# Windows:     python -m http.server 8080
 ```
 
 Then open **http://localhost:8080** in your browser.
@@ -89,3 +125,7 @@ g1721-eclipse-astrolabe/
 │   └── ui/                 # Menu background, HUD, telescope/astrolabe UIs, minimap, briefing, share, touch & PWA install
 └── tests/                  # Automated Node unit & level verification tests
 ```
+
+## License
+
+Licensed under the [MIT License](package.json).
