@@ -76,4 +76,28 @@ describe('Physics & Crumbling Floor Tiles', () => {
     stepPlayerPhysics(player, [plat], [], [], {}, { minX: 0, maxX: 1000, abyssY: 580 }, {}, 1 / 60);
     assert.ok(Math.abs(player.x - (startX + expectedDx)) < 0.001);
   });
+
+  it('auto-grabs ladder smoothly when airborne and respects jump-off cooldown', () => {
+    const ladder = { id: 'lad1', x: 200, y: 100, w: 32, h: 160 };
+    const bounds = { minX: 0, maxX: 1000, minY: 0, maxY: 600, abyssY: 580 };
+    // Slightly off-center horizontally within forgiveness margin and falling gently
+    const player = createPlayer(180, 140);
+    player.grounded = false;
+    player.vy = 20;
+
+    stepPlayerPhysics(player, [], [], [ladder], {}, bounds, { autoClimb: true }, 1 / 60);
+    assert.equal(player.onLadder, true);
+    assert.equal(player.vy, 0);
+
+    // Climbing up gently centers player toward ladder center
+    const beforeX = player.x;
+    stepPlayerPhysics(player, [], [], [ladder], { climbUp: true }, bounds, { autoClimb: true }, 1 / 60);
+    assert.ok(player.x > beforeX, 'climbing should center player toward ladder center');
+
+    // Jumping off ladder releases grab and sets cooldown so next frame does not re-grab immediately
+    stepPlayerPhysics(player, [], [], [ladder], { jumpPressed: true }, bounds, { autoClimb: true }, 1 / 60);
+    assert.equal(player.onLadder, false);
+    assert.ok(player.ladderGrabCooldown > 0);
+    assert.ok(player.vy < 0);
+  });
 });

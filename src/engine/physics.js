@@ -17,6 +17,7 @@ export function createPlayer(spawnX, spawnY) {
     facing: 1,
     grounded: false,
     onLadder: false,
+    ladderGrabCooldown: 0,
     coyoteTimer: 0,
     jumpBufferTimer: 0,
     ridingPlatformId: null,
@@ -115,6 +116,9 @@ export function stepPlayerPhysics(
   if (player.interactPulse > 0) {
     player.interactPulse = Math.max(0, player.interactPulse - dt);
   }
+  if (player.ladderGrabCooldown > 0) {
+    player.ladderGrabCooldown = Math.max(0, player.ladderGrabCooldown - dt);
+  }
 
   // Carry player if riding a moving platform
   if (player.grounded && player.ridingPlatformId) {
@@ -125,24 +129,43 @@ export function stepPlayerPhysics(
     }
   }
 
-  // Check ladder overlap
+  // Check ladder overlap (with generous horizontal grab margin for mobile/touch)
   let touchingLadder = null;
   if (ladders && ladders.length > 0) {
     const cx = player.x + player.w * 0.5;
     const cy = player.y + player.h * 0.5;
     for (const lad of ladders) {
-      if (cx >= lad.x && cx <= lad.x + lad.w && cy >= lad.y - 6 && cy <= lad.y + lad.h + 6) {
+      const margin = player.onLadder ? 12 : 10;
+      if (cx >= lad.x - margin && cx <= lad.x + lad.w + margin && cy >= lad.y - 8 && cy <= lad.y + lad.h + 8) {
         touchingLadder = lad;
         break;
       }
     }
   }
 
-  if (touchingLadder && (inputState.climbUp || inputState.climbDown)) {
+  const autoClimb = Boolean(hazardModifiers?.autoClimb);
+  const canAutoGrab = autoClimb && !player.grounded && (player.ladderGrabCooldown || 0) <= 0 && player.vy >= -40;
+
+  if (touchingLadder && (inputState.climbUp || inputState.climbDown || canAutoGrab)) {
+    if (!player.onLadder && canAutoGrab) {
+      player.vy = 0;
+    }
     player.onLadder = true;
     player.grounded = false;
   } else if (!touchingLadder) {
     player.onLadder = false;
+  }
+
+  // Smoothly align player horizontally toward ladder center while climbing
+  if (player.onLadder && touchingLadder && (inputState.climbUp || inputState.climbDown)) {
+    const targetX = touchingLadder.x + touchingLadder.w * 0.5 - player.w * 0.5;
+    const dx = targetX - player.x;
+    const step = 120 * dt;
+    if (Math.abs(dx) <= step) {
+      player.x = targetX;
+    } else {
+      player.x += Math.sign(dx) * step;
+    }
   }
 
   // Horizontal movement
@@ -185,6 +208,7 @@ export function stepPlayerPhysics(
     player.vy = climbDir * 175;
     if (inputState.jumpPressed) {
       player.onLadder = false;
+      player.ladderGrabCooldown = 0.24;
       player.vy = PHYSICS.jumpVelocity;
       player.jumpBufferTimer = 0;
       callbacks.onJump?.();

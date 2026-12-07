@@ -18,12 +18,27 @@ export class TouchControls {
     // Maps active pointerId -> { btn, code }
     this.activePointers = new Map();
     this.mode = 'auto';
+    this.scale = 1.0;
+    this.opacity = 0.85;
 
     this._bindEvents();
   }
 
   setMode(mode) {
     this.mode = mode === 'on' || mode === 'off' ? mode : 'auto';
+  }
+
+  applyLayout({ scale, opacity } = {}) {
+    if (typeof scale === 'number' && Number.isFinite(scale)) {
+      this.scale = Math.max(0.75, Math.min(1.35, scale));
+    }
+    if (typeof opacity === 'number' && Number.isFinite(opacity)) {
+      this.opacity = Math.max(0.35, Math.min(1.0, opacity));
+    }
+    if (this.root?.style?.setProperty) {
+      this.root.style.setProperty('--touch-scale', String(this.scale));
+      this.root.style.setProperty('--touch-opacity', String(this.opacity));
+    }
   }
 
   _shouldShow() {

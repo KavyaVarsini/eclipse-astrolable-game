@@ -92,6 +92,7 @@ export class GameSession {
 
     this.score = 0;
     this.umbraHits = 0;
+    this.autoClimb = true;
     this.toastMessage = '';
     this.toastTimer = 0;
     this.tutorialText = '';
@@ -348,7 +349,7 @@ export class GameSession {
       this.ladders,
       inputState,
       this.config.bounds,
-      { speedMultiplier: speedMult },
+      { speedMultiplier: speedMult, autoClimb: this.autoClimb },
       safeDt,
       {
         onJump: () => this.audio?.playJump(),

@@ -33,6 +33,7 @@ const audio = new AudioEngine(save.audio);
 const input = new InputManager(canvas);
 const touchControls = new TouchControls(input);
 touchControls.setMode(save.touchControls || 'auto');
+touchControls.applyLayout({ scale: save.touchScale ?? 1.0, opacity: save.touchOpacity ?? 0.85 });
 const minimap = new ObservatoryMinimap();
 
 let session = null;
@@ -116,6 +117,7 @@ function startLevel(levelId, forceBriefing = false) {
   document.getElementById('hud').classList.remove('hidden');
 
   session = new GameSession(lvl, audio);
+  session.autoClimb = save.autoClimb !== false;
   if (forceBriefing || !save.siteBriefingSeen || save.siteBriefingAlways) {
     session.startSiteBriefing();
   } else {
@@ -167,6 +169,13 @@ function syncSettingsControls() {
   document.getElementById('val-sfx').textContent = `${sf}%`;
   document.getElementById('chk-mute').checked = audio.settings.muted;
   document.getElementById('sel-touch-controls').value = save.touchControls || 'auto';
+  const tScale = Math.round((save.touchScale ?? 1.0) * 100);
+  const tOpacity = Math.round((save.touchOpacity ?? 0.85) * 100);
+  document.getElementById('rng-touch-size').value = tScale;
+  document.getElementById('val-touch-size').textContent = `${tScale}%`;
+  document.getElementById('rng-touch-opacity').value = tOpacity;
+  document.getElementById('val-touch-opacity').textContent = `${tOpacity}%`;
+  document.getElementById('chk-auto-climb').checked = save.autoClimb !== false;
   document.getElementById('chk-briefing-always').checked = Boolean(save.siteBriefingAlways);
   syncFullscreenButtons();
 }
@@ -229,6 +238,25 @@ document.getElementById('chk-mute').addEventListener('change', (e) => {
 document.getElementById('sel-touch-controls').addEventListener('change', (e) => {
   save.touchControls = e.target.value;
   touchControls.setMode(save.touchControls);
+  persistSaveData(save);
+});
+document.getElementById('rng-touch-size').addEventListener('input', (e) => {
+  const pct = Number(e.target.value);
+  save.touchScale = pct / 100;
+  document.getElementById('val-touch-size').textContent = `${pct}%`;
+  touchControls.applyLayout({ scale: save.touchScale });
+  persistSaveData(save);
+});
+document.getElementById('rng-touch-opacity').addEventListener('input', (e) => {
+  const pct = Number(e.target.value);
+  save.touchOpacity = pct / 100;
+  document.getElementById('val-touch-opacity').textContent = `${pct}%`;
+  touchControls.applyLayout({ opacity: save.touchOpacity });
+  persistSaveData(save);
+});
+document.getElementById('chk-auto-climb').addEventListener('change', (e) => {
+  save.autoClimb = e.target.checked;
+  if (session) session.autoClimb = save.autoClimb;
   persistSaveData(save);
 });
 document.getElementById('chk-briefing-always').addEventListener('change', (e) => {
