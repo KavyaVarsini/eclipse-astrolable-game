@@ -49,11 +49,28 @@
         </div>
 
         <div class="hud-actions">
+          <button id="btn-hud-map" class="icon-btn" type="button" title="Toggle Observatory Map (M)" aria-label="Toggle Observatory Map" aria-pressed="false">🗺</button>
           <button id="btn-hud-fullscreen" class="icon-btn" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen" aria-pressed="false">⛶</button>
           <button id="btn-hud-mute" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
           <button id="btn-hud-pause" class="icon-btn" type="button" title="Pause (Esc)" aria-label="Pause">⏸</button>
         </div>
       </div>
+
+      <!-- Toggleable Observatory Minimap -->
+      <aside id="minimap-panel" class="hud-card minimap-panel hidden" aria-label="Observatory Minimap">
+        <div class="minimap-header">
+          <span class="hud-label">OBSERVATORY MAP (M)</span>
+          <button id="btn-minimap-close" class="minimap-close" type="button" aria-label="Close Minimap">✕</button>
+        </div>
+        <canvas id="minimap-canvas" width="236" height="124"></canvas>
+        <div class="minimap-legend">
+          <span><i class="lg-dot lg-you"></i>You</span>
+          <span><i class="lg-dot lg-chart"></i>Chart</span>
+          <span><i class="lg-dot lg-scope"></i>Scope</span>
+          <span><i class="lg-dot lg-mirror"></i>Mirror</span>
+          <span><i class="lg-dot lg-cp"></i>CP</span>
+        </div>
+      </aside>
 
       <div class="hud-bottom">
         <div id="hud-toast" class="hud-toast hidden"></div>
@@ -147,6 +164,7 @@
             <li><strong>W / S or Up / Down:</strong> Climb celestial ladders</li>
             <li><strong>E:</strong> Operate Telescope, Astrolabe, or Control Beacon</li>
             <li><strong>Q / R or Mouse:</strong> Rotate Optical Mirrors &amp; Astrolabe Rings</li>
+            <li><strong>M:</strong> Toggle Observatory Minimap</li>
             <li><strong>Esc:</strong> Exit instrument view or Pause</li>
             <li><strong>Mobile / Touch:</strong> Use the on-screen D-Pad, Jump, Interact (E), and Q/R buttons; tap or drag inside Telescope &amp; Astrolabe views.</li>
           </ul>

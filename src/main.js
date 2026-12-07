@@ -17,6 +17,7 @@ import { renderSkyAndBackground } from './render/skyRenderer.js';
 import { renderWorld } from './render/worldRenderer.js';
 import { updateHud } from './ui/hud.js';
 import { MenuBackground } from './ui/menuBg.js';
+import { ObservatoryMinimap } from './ui/minimap.js';
 import { InstrumentUI } from './ui/modals.js';
 import { initPwaInstall } from './ui/pwaInstall.js';
 import { TouchControls } from './ui/touchControls.js';
@@ -31,6 +32,7 @@ const audio = new AudioEngine(save.audio);
 const input = new InputManager(canvas);
 const touchControls = new TouchControls(input);
 touchControls.setMode(save.touchControls || 'auto');
+const minimap = new ObservatoryMinimap();
 
 let session = null;
 let currentLevelId = 1;
@@ -336,6 +338,14 @@ dialogPause.addEventListener('cancel', (e) => {
   }
 });
 
+// Toggle Observatory Minimap with M during gameplay
+window.addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyM' || e.repeat) return;
+  if (!session || session.state !== GAME_STATES.PLAYING) return;
+  if (document.querySelector('dialog[open]')) return;
+  minimap.toggle();
+});
+
 let handledOutcomeState = null;
 
 function handleSessionModals() {
@@ -410,11 +420,13 @@ function frame(now) {
     session.update(dt, input);
     renderGameplay();
     updateHud(session, audio);
+    minimap.update(session);
     touchControls.update(session);
     siteBriefing.syncWithSession(session);
     instrumentUI.syncWithSession(session);
     handleSessionModals();
   } else {
+    minimap.update(null);
     touchControls.update(null);
     siteBriefing.syncWithSession(null);
   }

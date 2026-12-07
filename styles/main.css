@@ -275,6 +275,78 @@ html, body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
+/* Observatory Minimap */
+.minimap-panel {
+  position: absolute;
+  top: 90px;
+  right: 12px;
+  width: 256px;
+  padding: 8px 10px;
+  pointer-events: auto;
+  z-index: 6;
+}
+
+.minimap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.minimap-close {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--silver);
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.minimap-close:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+#minimap-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 232, 255, 0.24);
+}
+
+.minimap-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 10px;
+  color: rgba(226, 234, 252, 0.78);
+}
+
+.minimap-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.lg-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.lg-you { background: #ffffff; box-shadow: 0 0 4px var(--cyan); }
+.lg-chart { background: var(--gold); transform: rotate(45deg); border-radius: 1px; }
+.lg-scope { background: var(--cyan); }
+.lg-mirror { background: #8deeff; width: 9px; height: 2.5px; border-radius: 2px; }
+.lg-cp { background: var(--emerald); border-radius: 1px; }
+
 /* Mobile / Touch Controls */
 .touch-controls {
   width: 100%;
@@ -1104,6 +1176,12 @@ html, body {
   .level-grid {
     grid-template-columns: 1fr;
   }
+
+  .minimap-panel {
+    top: 170px;
+    right: 10px;
+    width: min(226px, calc(100% - 20px));
+  }
 }
 
 @media (max-width: 560px) {
@@ -1296,5 +1374,12 @@ html, body {
   .touch-jump {
     width: 60px;
     height: 46px;
+  }
+
+  .minimap-panel {
+    top: 56px;
+    right: 10px;
+    width: 192px;
+    padding: 6px 8px;
   }
 }
