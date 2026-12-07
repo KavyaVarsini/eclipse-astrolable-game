@@ -18,6 +18,7 @@ import { renderWorld } from './render/worldRenderer.js';
 import { updateHud } from './ui/hud.js';
 import { MenuBackground } from './ui/menuBg.js';
 import { InstrumentUI } from './ui/modals.js';
+import { initPwaInstall } from './ui/pwaInstall.js';
 import { TouchControls } from './ui/touchControls.js';
 import { SiteBriefing } from './ui/briefing.js';
 
@@ -421,6 +422,8 @@ function frame(now) {
   input.endFrame();
   requestAnimationFrame(frame);
 
+initPwaInstall(document.getElementById('btn-install'));
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {
@@ -431,6 +434,8 @@ if ('serviceWorker' in navigator) {
 }
 
 requestAnimationFrame(frame);
+
+initPwaInstall(document.getElementById('btn-install'));
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

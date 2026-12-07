@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { initPwaInstall } from '../src/ui/pwaInstall.js';
 
 const ROOT = process.cwd();
 
@@ -36,14 +37,67 @@ describe('Mobile PWA Manifest, Icons & App Shell', () => {
     }
   });
 
-  it('wires manifest, icons, and fullscreen toggles in index.html', () => {
+  it('wires manifest, icons, menu logo, install button, and fullscreen toggles in index.html', () => {
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     assert.match(html, /rel="manifest"\s+href="manifest\.webmanifest"/);
     assert.match(html, /href="assets\/icon\.svg"/);
     assert.match(html, /href="assets\/icon-192\.png"/);
+    assert.match(html, /src="assets\/logo\.png"/);
+    assert.match(html, /id="btn-install"/);
     assert.match(html, /id="btn-hud-fullscreen"/);
     assert.match(html, /id="btn-menu-fullscreen"/);
     assert.match(html, /id="btn-toggle-fullscreen"/);
+  });
+
+  it('shows Install App button on beforeinstallprompt and prompts on click', async () => {
+    const winListeners = {};
+    const btnListeners = {};
+    let hidden = false;
+    let prompted = false;
+    let installedCount = 0;
+
+    const fakeWin = {
+      matchMedia: () => ({ matches: false }),
+      navigator: {},
+      addEventListener: (ev, fn) => { winListeners[ev] = fn; },
+      removeEventListener: (ev) => { delete winListeners[ev]; },
+    };
+    const fakeBtn = {
+      classList: {
+        toggle: (cls, force) => {
+          if (cls === 'hidden') hidden = Boolean(force);
+        },
+      },
+      addEventListener: (ev, fn) => { btnListeners[ev] = fn; },
+      removeEventListener: (ev) => { delete btnListeners[ev]; },
+    };
+
+    const controller = initPwaInstall(fakeBtn, {
+      win: fakeWin,
+      onInstalled: () => { installedCount += 1; },
+    });
+
+    assert.equal(hidden, true);
+    assert.equal(controller.hasPrompt(), false);
+
+    let prevented = false;
+    winListeners.beforeinstallprompt({
+      preventDefault: () => { prevented = true; },
+      prompt: async () => { prompted = true; },
+      userChoice: Promise.resolve({ outcome: 'accepted' }),
+    });
+
+    assert.equal(prevented, true);
+    assert.equal(hidden, false);
+    assert.equal(controller.hasPrompt(), true);
+
+    await btnListeners.click();
+    assert.equal(prompted, true);
+    assert.equal(hidden, true);
+    assert.equal(controller.hasPrompt(), false);
+    assert.equal(installedCount, 1);
+
+    controller.destroy();
   });
 
   it('lists only existing local files in sw.js APP_SHELL', () => {
