@@ -100,16 +100,19 @@ export class TouchControls {
   update(session) {
     if (!this.root) return;
 
-    const visible = Boolean(session && session.state === GAME_STATES.PLAYING && this._shouldShow());
+    const inPlayOrBriefing = Boolean(
+      session && (session.state === GAME_STATES.PLAYING || session.state === GAME_STATES.SITE_BRIEFING)
+    );
+    const visible = Boolean(inPlayOrBriefing && this._shouldShow());
     this.root.classList.toggle('hidden', !visible);
 
-    if (!visible) {
+    if (!visible || session.state !== GAME_STATES.PLAYING) {
       if (this.activePointers.size > 0) {
         this.releaseAll();
       } else {
         this.input.clearVirtualKeys();
       }
-      return;
+      if (!visible) return;
     }
 
     // Highlight contextual interact & mirror/astrolabe rotate buttons

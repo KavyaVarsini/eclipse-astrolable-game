@@ -39,6 +39,7 @@ export const PHYSICS = {
 export const GAME_STATES = {
   MENU: 'menu',
   LEVEL_INTRO: 'level_intro',
+  SITE_BRIEFING: 'site_briefing',
   PLAYING: 'playing',
   TELESCOPE: 'telescope',
   ASTROLABE: 'astrolabe',

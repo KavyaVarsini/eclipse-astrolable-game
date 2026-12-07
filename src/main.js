@@ -19,6 +19,7 @@ import { updateHud } from './ui/hud.js';
 import { MenuBackground } from './ui/menuBg.js';
 import { InstrumentUI } from './ui/modals.js';
 import { TouchControls } from './ui/touchControls.js';
+import { SiteBriefing } from './ui/briefing.js';
 
 const canvas = document.getElementById('game-canvas');
 const ctx = canvas.getContext('2d');
@@ -42,6 +43,14 @@ const instrumentUI = new InstrumentUI(audio, () => {
   }
 });
 
+const siteBriefing = new SiteBriefing(audio, () => {
+  save.siteBriefingSeen = true;
+  persistSaveData(save);
+  if (session && session.state === GAME_STATES.SITE_BRIEFING) {
+    session.startPlaying();
+  }
+});
+
 // Screens & Dialogs
 const menuScreen = document.getElementById('menu-screen');
 const introScreen = document.getElementById('intro-screen');
@@ -62,6 +71,7 @@ function closeAllResultModals() {
 function showMainMenu() {
   closeAllResultModals();
   instrumentUI.closeAll();
+  siteBriefing.stop();
   session = null;
   document.getElementById('hud').classList.add('hidden');
   introScreen.classList.add('hidden');
@@ -92,7 +102,7 @@ function showLevelIntro(levelId) {
   `;
 }
 
-function startLevel(levelId) {
+function startLevel(levelId, forceBriefing = false) {
   currentLevelId = levelId;
   handledOutcomeState = null;
   const lvl = getLevelById(levelId);
@@ -102,7 +112,11 @@ function startLevel(levelId) {
   document.getElementById('hud').classList.remove('hidden');
 
   session = new GameSession(lvl, audio);
-  session.startPlaying();
+  if (forceBriefing || !save.siteBriefingSeen || save.siteBriefingAlways) {
+    session.startSiteBriefing();
+  } else {
+    session.startPlaying();
+  }
 }
 
 function populateLevelGrid() {
@@ -149,6 +163,7 @@ function syncSettingsControls() {
   document.getElementById('val-sfx').textContent = `${sf}%`;
   document.getElementById('chk-mute').checked = audio.settings.muted;
   document.getElementById('sel-touch-controls').value = save.touchControls || 'auto';
+  document.getElementById('chk-briefing-always').checked = Boolean(save.siteBriefingAlways);
 }
 
 function persistAudioSettings() {
@@ -180,6 +195,7 @@ document.querySelectorAll('[data-close]').forEach((btn) => {
 });
 
 document.getElementById('btn-intro-back').addEventListener('click', showMainMenu);
+document.getElementById('btn-intro-briefing').addEventListener('click', () => startLevel(currentLevelId, true));
 document.getElementById('btn-intro-start').addEventListener('click', () => startLevel(currentLevelId));
 
 // Settings sliders
@@ -210,6 +226,10 @@ document.getElementById('sel-touch-controls').addEventListener('change', (e) => 
   touchControls.setMode(save.touchControls);
   persistSaveData(save);
 });
+document.getElementById('chk-briefing-always').addEventListener('change', (e) => {
+  save.siteBriefingAlways = e.target.checked;
+  persistSaveData(save);
+});
 
 // HUD & Pause actions
 document.getElementById('btn-hud-mute').addEventListener('click', () => {
@@ -226,6 +246,12 @@ document.getElementById('btn-resume').addEventListener('click', () => {
   if (dialogPause.open) dialogPause.close();
 });
 document.getElementById('btn-restart').addEventListener('click', () => startLevel(currentLevelId));
+document.getElementById('btn-pause-briefing').addEventListener('click', () => {
+  if (dialogPause.open) dialogPause.close();
+  if (session) {
+    session.startSiteBriefing();
+  }
+});
 document.getElementById('btn-pause-how').addEventListener('click', () => dialogHow.showModal());
 document.getElementById('btn-pause-settings').addEventListener('click', () => {
   syncSettingsControls();
@@ -331,10 +357,12 @@ function frame(now) {
     renderGameplay();
     updateHud(session, audio);
     touchControls.update(session);
+    siteBriefing.syncWithSession(session);
     instrumentUI.syncWithSession(session);
     handleSessionModals();
   } else {
     touchControls.update(null);
+    siteBriefing.syncWithSession(null);
   }
 
   input.endFrame();

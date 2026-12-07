@@ -15,6 +15,8 @@ const DEFAULT_SAVE = {
     muted: false,
   },
   touchControls: 'auto',
+  siteBriefingSeen: false,
+  siteBriefingAlways: false,
   completedAll: false,
 };
 

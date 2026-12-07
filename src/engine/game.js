@@ -106,6 +106,10 @@ export class GameSession {
     this._recomputeOptics();
   }
 
+  startSiteBriefing() {
+    this.state = GAME_STATES.SITE_BRIEFING;
+  }
+
   startPlaying() {
     this.state = GAME_STATES.PLAYING;
     this.showToast(`Level ${this.config.id}: ${this.config.name}`, 3.0);
@@ -245,6 +249,7 @@ export class GameSession {
     if (this.state === GAME_STATES.PAUSED ||
         this.state === GAME_STATES.MENU ||
         this.state === GAME_STATES.LEVEL_INTRO ||
+        this.state === GAME_STATES.SITE_BRIEFING ||
         this.state === GAME_STATES.LEVEL_COMPLETE ||
         this.state === GAME_STATES.GAME_OVER ||
         this.state === GAME_STATES.VICTORY) {

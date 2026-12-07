@@ -116,6 +116,7 @@
         <div id="intro-objectives" class="objective-list"></div>
         <div class="row-actions">
           <button id="btn-intro-back" class="btn btn-ghost" type="button">Back</button>
+          <button id="btn-intro-briefing" class="btn btn-secondary" type="button">Site Briefing</button>
           <button id="btn-intro-start" class="btn btn-primary" type="button">Enter Observatory</button>
         </div>
       </div>
@@ -196,6 +197,10 @@
           </select>
           <span></span>
         </label>
+        <label class="setting-toggle">
+          <input id="chk-briefing-always" type="checkbox" />
+          <span>Always Show Site Briefing Before Launch</span>
+        </label>
       </div>
     </dialog>
 
@@ -207,6 +212,7 @@
       <div class="stack-buttons">
         <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
         <button id="btn-restart" class="btn btn-secondary" type="button">Restart Level</button>
+        <button id="btn-pause-briefing" class="btn btn-secondary" type="button">Site Briefing</button>
         <button id="btn-pause-how" class="btn btn-secondary" type="button">How to Play</button>
         <button id="btn-pause-settings" class="btn btn-secondary" type="button">Audio Settings</button>
         <button id="btn-pause-menu" class="btn btn-ghost" type="button">Main Menu</button>
@@ -307,6 +313,26 @@
         <button id="btn-victory-menu" class="btn btn-ghost" type="button">Main Menu</button>
       </div>
     </dialog>
+
+    <!-- 5-Step Pre-Game Site Briefing Spotlight Tutorial -->
+    <aside id="site-briefing" class="site-briefing hidden" role="dialog" aria-modal="true" aria-labelledby="briefing-title">
+      <div id="briefing-spotlight" class="briefing-spotlight" aria-hidden="true"></div>
+      <div id="briefing-card" class="briefing-card">
+        <div class="briefing-top">
+          <span id="briefing-tag" class="briefing-tag">STEP 1 OF 5</span>
+          <button id="btn-briefing-skip" class="briefing-skip" type="button">Skip Briefing</button>
+        </div>
+        <h3 id="briefing-title" class="briefing-title">Observatory &amp; Live Objective</h3>
+        <p id="briefing-body" class="briefing-body"></p>
+        <div class="briefing-footer">
+          <div id="briefing-dots" class="briefing-dots" aria-label="Briefing steps"></div>
+          <div class="briefing-nav">
+            <button id="btn-briefing-prev" class="btn btn-ghost btn-compact" type="button">← Back</button>
+            <button id="btn-briefing-next" class="btn btn-primary btn-compact" type="button">Next →</button>
+          </div>
+        </div>
+      </div>
+    </aside>
   </div>
 
   <script type="module" src="src/main.js"></script>
