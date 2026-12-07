@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Eclipse Astrolabe" />
   <title>G1721 – Eclipse Astrolabe</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body>
@@ -41,8 +49,9 @@
         </div>
 
         <div class="hud-actions">
-          <button id="btn-hud-mute" class="icon-btn" type="button" title="Toggle Sound">🔊</button>
-          <button id="btn-hud-pause" class="icon-btn" type="button" title="Pause (Esc)">⏸</button>
+          <button id="btn-hud-fullscreen" class="icon-btn" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen" aria-pressed="false">⛶</button>
+          <button id="btn-hud-mute" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+          <button id="btn-hud-pause" class="icon-btn" type="button" title="Pause (Esc)" aria-label="Pause">⏸</button>
         </div>
       </div>
 
@@ -81,6 +90,7 @@
     <!-- Main Menu Screen -->
     <section id="menu-screen" class="screen-overlay">
       <canvas id="menu-bg-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+      <button id="btn-menu-fullscreen" class="icon-btn menu-fs-btn" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen" aria-pressed="false">⛶</button>
       <div class="menu-content">
         <div class="emblem-wrap" aria-hidden="true">
           <svg viewBox="0 0 120 120" class="astrolabe-emblem">
@@ -201,6 +211,11 @@
           <input id="chk-briefing-always" type="checkbox" />
           <span>Always Show Site Briefing Before Launch</span>
         </label>
+        <div class="setting-row">
+          <span>Display Mode</span>
+          <button id="btn-toggle-fullscreen" class="btn btn-secondary btn-compact" type="button">Enter Fullscreen</button>
+          <span></span>
+        </div>
       </div>
     </dialog>
 

@@ -164,6 +164,7 @@ function syncSettingsControls() {
   document.getElementById('chk-mute').checked = audio.settings.muted;
   document.getElementById('sel-touch-controls').value = save.touchControls || 'auto';
   document.getElementById('chk-briefing-always').checked = Boolean(save.siteBriefingAlways);
+  syncFullscreenButtons();
 }
 
 function persistAudioSettings() {
@@ -231,7 +232,59 @@ document.getElementById('chk-briefing-always').addEventListener('change', (e) =>
   persistSaveData(save);
 });
 
-// HUD & Pause actions
+// HUD, Fullscreen & Pause actions
+function isFullscreenActive() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function syncFullscreenButtons() {
+  const active = isFullscreenActive();
+  const hudBtn = document.getElementById('btn-hud-fullscreen');
+  const menuBtn = document.getElementById('btn-menu-fullscreen');
+  const settingsBtn = document.getElementById('btn-toggle-fullscreen');
+
+  [hudBtn, menuBtn].forEach((btn) => {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    btn.title = active ? 'Exit Fullscreen' : 'Enter Fullscreen';
+    btn.textContent = active ? '🗗' : '⛶';
+  });
+
+  if (settingsBtn) {
+    settingsBtn.textContent = active ? 'Exit Fullscreen' : 'Enter Fullscreen';
+  }
+}
+
+async function toggleFullscreen() {
+  const target = document.documentElement;
+  try {
+    if (isFullscreenActive()) {
+      if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    } else if (target.requestFullscreen) {
+      await target.requestFullscreen({ navigationUI: 'hide' });
+    } else if (target.webkitRequestFullscreen) {
+      target.webkitRequestFullscreen();
+    } else {
+      session?.showToast?.('Use Share → Add to Home Screen for fullscreen on this browser.', 3.2);
+    }
+  } catch {
+    session?.showToast?.('Fullscreen unavailable — try Add to Home Screen.', 3.0);
+  } finally {
+    syncFullscreenButtons();
+  }
+}
+
+document.getElementById('btn-hud-fullscreen')?.addEventListener('click', toggleFullscreen);
+document.getElementById('btn-menu-fullscreen')?.addEventListener('click', toggleFullscreen);
+document.getElementById('btn-toggle-fullscreen')?.addEventListener('click', toggleFullscreen);
+document.addEventListener('fullscreenchange', syncFullscreenButtons);
+document.addEventListener('webkitfullscreenchange', syncFullscreenButtons);
+syncFullscreenButtons();
+
 document.getElementById('btn-hud-mute').addEventListener('click', () => {
   audio.setSettings({ muted: !audio.settings.muted });
   persistAudioSettings();
@@ -367,6 +420,22 @@ function frame(now) {
 
   input.endFrame();
   requestAnimationFrame(frame);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // Ignore registration failure in unsupported/private contexts
+    });
+  });
+}
 }
 
 requestAnimationFrame(frame);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // Ignore registration failure in unsupported/private contexts
+    });
+  });
+}

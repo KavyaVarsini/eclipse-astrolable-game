@@ -53,9 +53,9 @@ const STEPS = [
     body: () => {
       const tc = document.getElementById('touch-controls');
       if (tc && !tc.classList.contains('hidden')) {
-        return 'Use the on-screen D-Pad to move & climb ladders, JUMP to leap, E to operate nearby Telescopes/Astrolabes/Beacons, and ↺ Q / ↻ R to rotate mirrors. Top-right buttons toggle audio and pause.';
+        return 'Use the on-screen D-Pad to move & climb ladders, JUMP to leap, E to operate nearby Telescopes/Astrolabes/Beacons, and ↺ Q / ↻ R to rotate mirrors. Top-right buttons toggle fullscreen, audio, and pause.';
       }
-      return 'Move with A/D or Arrow Keys, Jump with Space, Climb with W/S, Interact with E, Rotate Mirrors/Rings with Q/R or Mouse, and press Esc (or these top-right buttons) to Mute or Pause.';
+      return 'Move with A/D or Arrow Keys, Jump with Space, Climb with W/S, Interact with E, Rotate Mirrors/Rings with Q/R or Mouse, and press Esc (or these top-right buttons) for Fullscreen, Mute, or Pause.';
     },
   },
 ];

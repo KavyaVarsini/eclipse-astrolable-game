@@ -204,6 +204,9 @@ html, body {
 .icon-btn {
   width: 40px;
   height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 10px;
   border: 1px solid var(--border-gold);
   background: rgba(9, 13, 33, 0.86);
@@ -212,9 +215,17 @@ html, body {
   cursor: pointer;
 }
 
-.icon-btn:hover {
+.icon-btn:hover,
+.icon-btn[aria-pressed="true"] {
   border-color: var(--cyan);
   color: var(--cyan);
+}
+
+.menu-fs-btn {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 5;
 }
 
 .hud-bottom {
