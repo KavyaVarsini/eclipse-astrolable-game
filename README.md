@@ -26,6 +26,7 @@ Long ago, four ancient celestial observatories monitored the movement of stars a
 - **5-Step Pre-Game Site Briefing:** Interactive spotlight tutorial introducing the live HUD, Dawn Countdown, telemetry, observatory floor, and controls before gameplay starts (replayable from Intro, Pause, or Settings).
 - **Interactive Observatory Minimap (`M` / `🗺`):** Toggleable live map showing platforms, moving lifts, crumbling tiles, ladders, camera viewport, uncollected Star-Chart Fragments, Telescopes, Mirrors, Astrolabes, Checkpoints, Beacon, and your position.
 - **Off-Screen Objective Pointers:** Pulsing directional edge chevrons guide you toward the next active objective whenever it lies outside the camera viewport.
+- **Shareable Victory Summary Card (`Copy Result`):** One-click clipboard summary on Level Complete and Final Victory modals featuring Observatory name, `★` rating, Score, Dawn Time Left, Star Charts, and Umbra Hits.
 - **Mobile-Ready & Installable PWA:** Responsive portrait/landscape HUD, multi-touch D-Pad and action buttons, pointer-friendly Telescope/Astrolabe controls, Fullscreen toggles, `manifest.webmanifest`, offline-ready `sw.js`, and an Android/Chrome **Install App** prompt.
 
 ## Controls
@@ -65,7 +66,7 @@ Requires Node.js v20+ (verified on v25.6.1):
 npm test
 ```
 
-The test suite (25 tests across 10 suites) verifies character physics, 2.0-second crumbling floor tile timers, moving platform carry, optical ray-mirror reflection math, star-bearing triangulation convergence, oscillating umbra/penumbra cycles, dawn timer failure, end-to-end puzzle solvability across all four levels, Site Briefing state/steps, virtual touch input, off-screen objective pointers, interactive minimap rendering, and PWA manifest/icon/app-shell integrity.
+The test suite (28 tests across 11 suites) verifies character physics, 2.0-second crumbling floor tile timers, moving platform carry, optical ray-mirror reflection math, star-bearing triangulation convergence, oscillating umbra/penumbra cycles, dawn timer failure, end-to-end puzzle solvability across all four levels, Site Briefing state/steps, virtual touch input, off-screen objective pointers, interactive minimap rendering, PWA manifest/icon/app-shell integrity, and shareable victory summary formatting.
 
 ## Project Structure
 
@@ -85,6 +86,6 @@ g1721-eclipse-astrolabe/
 │   ├── engine/             # Physics, optical ray-tracing, astrolabe solver, shadow cycles, particles, session
 │   ├── levels/             # Configurations for all 4 observatories
 │   ├── render/             # Sky/dawn, world architecture, optics, shadows, character animations, overlays/pointers
-│   └── ui/                 # Menu background, HUD, telescope/astrolabe UIs, minimap, briefing, touch & PWA install
+│   └── ui/                 # Menu background, HUD, telescope/astrolabe UIs, minimap, briefing, share, touch & PWA install
 └── tests/                  # Automated Node unit & level verification tests
 ```
