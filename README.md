@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="G1721 – Eclipse Astrolabe Logo" width="760" />
+</p>
+
 # G1721 – Eclipse Astrolabe
 
 A 2D celestial exploration, optical mirror, star-bearing triangulation, and astronomical puzzle game built from scratch with HTML5, CSS3, ES Modules JavaScript, and HTML5 Canvas.
