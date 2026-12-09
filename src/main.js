@@ -492,16 +492,6 @@ function frame(now) {
 
   input.endFrame();
   requestAnimationFrame(frame);
-
-initPwaInstall(document.getElementById('btn-install'));
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      // Ignore registration failure in unsupported/private contexts
-    });
-  });
-}
 }
 
 requestAnimationFrame(frame);
