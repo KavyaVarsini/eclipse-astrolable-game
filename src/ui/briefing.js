@@ -95,6 +95,15 @@ export class SiteBriefing {
 
     window.addEventListener('keydown', (e) => {
       if (!this.active) return;
+      if (e.code === 'Space' || e.code === 'Enter') {
+        const focusedBtn = e.target?.closest?.('button');
+        if (focusedBtn && this.root?.contains(focusedBtn) && focusedBtn !== this.nextBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          focusedBtn.click();
+          return;
+        }
+      }
       if (e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
         e.stopPropagation();
@@ -200,7 +209,11 @@ export class SiteBriefing {
       this.nextBtn.textContent = this.stepIndex === STEPS.length - 1 ? 'Launch Expedition' : 'Next →';
     }
 
-    requestAnimationFrame(() => this._positionSpotlightAndCard());
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => this._positionSpotlightAndCard());
+    } else {
+      this._positionSpotlightAndCard();
+    }
   }
 
   _positionSpotlightAndCard() {
