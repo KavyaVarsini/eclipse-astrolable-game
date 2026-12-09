@@ -75,6 +75,9 @@ function closeAllResultModals() {
 
 function showMainMenu() {
   closeAllResultModals();
+  [dialogLevels, dialogHow, dialogSettings].forEach((d) => {
+    if (d.open) d.close();
+  });
   instrumentUI.closeAll();
   siteBriefing.stop();
   session = null;
@@ -187,6 +190,7 @@ function persistAudioSettings() {
 
 // Button Bindings
 document.getElementById('btn-play').addEventListener('click', () => {
+  save = loadSaveData();
   showLevelIntro(save.unlockedLevel || 1);
 });
 

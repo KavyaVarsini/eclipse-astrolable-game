@@ -20,11 +20,21 @@ Target Additional Commits: 22 (minimum 5-minute interval between consecutive com
 - **Next eligible commit time:** `2026-12-09 18:42:38 +0530`
 
 ### Additional Commit 2
-- **Commit hash:** (pending commit)
+- **Commit hash:** `13dd1b1`
 - **Commit message:** `test: Verify demo and tutorial interactions`
 - **Feature tested:** Level Intro screen (`#intro-screen`) and 5-step Pre-Game Site Briefing spotlight tutorial (`src/ui/briefing.js`) — starting briefing, step navigation (`Next →`, `← Back`, step dots), keyboard shortcuts, replaying/restarting briefing, skipping/exiting briefing, and transitioning into active gameplay (`GAME_STATES.PLAYING`).
 - **Issues identified:** (1) Capture-phase `keydown` listener in `SiteBriefing` intercepted `Space`/`Enter` even when focus was on `Skip Briefing`, `← Back`, or a step dot button, forcing `this.next()` instead of activating the focused control. (2) `_renderStep()` called `requestAnimationFrame` unconditionally without checking environment support.
 - **Fixes applied:** Added focused-button delegation in `SiteBriefing._bindEvents()` so `Space`/`Enter` activates focused Skip/Back/dot buttons cleanly without leaking; guarded `requestAnimationFrame` in `_renderStep()`; expanded `tests/briefing.test.js` with full interactive `SiteBriefing` navigation, restart, exit, and keyboard tests.
 - **Testing result:** Passed (`npm test`: 33/33 tests passing across 12 suites).
+- **Actual commit timestamp:** `2026-12-09 18:49:30 +0530`
+- **Next eligible commit time:** `2026-12-09 18:54:30 +0530`
+
+### Additional Commit 3
+- **Commit hash:** (pending commit)
+- **Commit message:** `test: Validate main menu functionality`
+- **Feature tested:** All Main Menu and Pause Menu navigation transitions (`Begin Expedition`, `Select Observatory`, `How to Play`, `Audio & Settings`, level card selection, `Enter Observatory`, HUD Pause, Pause -> How/Settings/Main Menu, and settings synchronization).
+- **Issues identified:** (1) `Begin Expedition` (`#btn-play`) read an initial startup snapshot of `save.unlockedLevel` rather than refreshing from `loadSaveData()`. (2) `showMainMenu()` closed result modals (`dialogPause`, `dialogComplete`, `dialogGameover`, `dialogVictory`) but did not ensure `dialogLevels`, `dialogHow`, or `dialogSettings` were closed if open during a menu reset.
+- **Fixes applied:** Updated `showMainMenu()` in `src/main.js` to also close `dialogLevels`, `dialogHow`, and `dialogSettings` when open; refreshed `save = loadSaveData()` on `#btn-play` click; added `tests/menu.test.js` covering all menu, settings, and pause screen/state transitions.
+- **Testing result:** Passed (`npm test`: 34/34 tests passing across 13 suites).
 - **Actual commit timestamp:** (pending commit)
 - **Next eligible commit time:** (pending commit)
