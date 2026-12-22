@@ -80,11 +80,21 @@ Target Additional Commits: 22 (minimum 5-minute interval between consecutive com
 - **Next eligible commit time:** `2026-12-22 19:40:25 +0530`
 
 ### Additional Commit 8
-- **Commit hash:** (pending commit)
+- **Commit hash:** `a0665d7`
 - **Commit message:** `test: Validate game state transitions`
 - **Feature tested:** `GameSession` state machine (`LEVEL_INTRO`, `SITE_BRIEFING`, `PLAYING`, `PAUSED`, `TELESCOPE`, `ASTROLABE`, `GAME_OVER`, `LEVEL_COMPLETE`, `VICTORY_CINEMATIC`, `VICTORY`).
 - **Issues identified:** No invalid state transitions found; all state transitions and Escape key exits behave as designed.
 - **Fixes applied:** Added `tests/gameState.test.js` covering all state transitions including `VICTORY_CINEMATIC` -> `VICTORY` progression.
+- **Testing result:** Passed (`npm test`: 43/43 tests passing across 17 suites).
+- **Actual commit timestamp:** `2026-12-22 19:52:04 +0530`
+- **Next eligible commit time:** `2026-12-22 19:57:04 +0530`
+
+### Additional Commit 9
+- **Commit hash:** (pending commit)
+- **Commit message:** `test: Verify timer and progress tracking`
+- **Feature tested:** Dawn Countdown timer accuracy (`dawnTimeLeft`, `getDawnProgress()`), pause/resume freezing, and live objective progress tracking (`getCurrentObjectiveText()`).
+- **Issues identified:** No timer drift or progress-tracking bugs found; countdown freezes cleanly during `PAUSED` and resumes accurately.
+- **Fixes applied:** Added `tests/timerProgress.test.js` covering timer accuracy, pause/resume behavior, and all objective progression stages.
 - **Testing result:** Passed (`npm test`).
 - **Actual commit timestamp:** (pending commit)
 - **Next eligible commit time:** (pending commit)
