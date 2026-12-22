@@ -425,14 +425,15 @@ export class GameSession {
         this.player.interactPulse = 0.25;
         this._recomputeOptics();
       }
-    } else if (this.nearbyInteractable?.kind === 'astrolabe') {
+    } else if (this.nearbyInteractable?.kind === 'astrolabe' || this.nearbyInteractable?.kind === 'sub_astrolabe') {
+      const ast = this.nearbyInteractable.item;
       if (input.wasPressed(['KeyQ'])) {
-        rotateAstrolabeRing(this.astrolabe, this.astrolabe.activeRingIndex, -this.astrolabe.rings[this.astrolabe.activeRingIndex].stepDeg);
+        rotateAstrolabeRing(ast, ast.activeRingIndex, -ast.rings[ast.activeRingIndex].stepDeg);
         this.audio?.playAstrolabeTick();
         this.player.interactPulse = 0.25;
       }
       if (input.wasPressed(['KeyR'])) {
-        rotateAstrolabeRing(this.astrolabe, this.astrolabe.activeRingIndex, this.astrolabe.rings[this.astrolabe.activeRingIndex].stepDeg);
+        rotateAstrolabeRing(ast, ast.activeRingIndex, ast.rings[ast.activeRingIndex].stepDeg);
         this.audio?.playAstrolabeTick();
         this.player.interactPulse = 0.25;
       }
@@ -538,9 +539,10 @@ export class GameSession {
         this.showToast(`Stage ${res.stageIndex} Unlocked! Align next ring configuration.`, 3.0);
       } else {
         this.score += SCORING.astrolabeSolved;
+        const burstPos = isSub && this.config.subAstrolabePos ? this.config.subAstrolabePos : this.config.astrolabePos;
         this.particles.emitBurst(
-          this.config.astrolabePos.x,
-          this.config.astrolabePos.y - 40,
+          burstPos.x,
+          burstPos.y - 40,
           '#eab696',
           36,
           200
