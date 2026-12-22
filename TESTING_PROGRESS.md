@@ -58,3 +58,13 @@ Target Additional Commits: 22 (minimum 5-minute interval between consecutive com
 - **Testing result:** Passed (`npm test`: 38/38 tests passing across 15 suites).
 - **Actual commit timestamp:** `2026-12-22 18:42:52 +0530`
 - **Next eligible commit time:** `2026-12-22 18:47:52 +0530`
+
+### Additional Commit 6
+- **Commit hash:** (pending commit)
+- **Commit message:** `test: Verify player controls and input handling`
+- **Feature tested:** `InputManager` keyboard (`A/D/W/S/Arrow/Space/E/Q/R`), mouse pointer coordinate mapping (`1280x720` logical viewport), `justPressed` / `justClicked` per-frame lifecycle, `blur` reset, and multi-touch virtual key handling.
+- **Issues identified:** No functional bugs found in `InputManager` or `TouchControls`; added automated coverage for keyboard, mouse pointer, `blur` reset, and simultaneous multi-touch input.
+- **Fixes applied:** Expanded `tests/input.test.js` with keyboard, mouse logical coordinate, `endFrame()`, and `blur` reset tests.
+- **Testing result:** Passed (`npm test`).
+- **Actual commit timestamp:** (pending commit)
+- **Next eligible commit time:** (pending commit)

@@ -80,4 +80,61 @@ describe('InputManager Virtual Touch Controls', () => {
     assert.match(html, /id="rng-touch-opacity"/);
     assert.match(html, /id="chk-auto-climb"/);
   });
+
+  it('handles keyboard events, mouse logical coordinate mapping, and blur state reset', () => {
+    const prevWin = globalThis.window;
+    const prevDoc = globalThis.document;
+    const winHandlers = {};
+    const canvasHandlers = {};
+
+    globalThis.window = {
+      addEventListener: (ev, fn) => { winHandlers[ev] = fn; },
+      removeEventListener: (ev) => { delete winHandlers[ev]; },
+    };
+    globalThis.document = { activeElement: null };
+
+    const fakeCanvas = {
+      getBoundingClientRect: () => ({ left: 100, top: 50, width: 640, height: 360 }),
+      addEventListener: (ev, fn) => { canvasHandlers[ev] = fn; },
+      removeEventListener: (ev) => { delete canvasHandlers[ev]; },
+    };
+    globalThis.document.activeElement = fakeCanvas;
+
+    try {
+      const input = new InputManager(fakeCanvas);
+
+      // Keyboard press & release
+      let prevented = false;
+      winHandlers.keydown({ code: 'Space', preventDefault: () => { prevented = true; } });
+      assert.equal(prevented, true);
+      assert.equal(input.isDown(['Space']), true);
+      assert.equal(input.wasPressed(['Space']), true);
+
+      input.endFrame();
+      assert.equal(input.wasPressed(['Space']), false);
+      winHandlers.keyup({ code: 'Space' });
+      assert.equal(input.isDown(['Space']), false);
+
+      // Mouse pointer mapping (640x360 canvas -> 1280x720 logical)
+      canvasHandlers.pointerdown({ clientX: 420, clientY: 230, button: 0, pointerType: 'mouse' });
+      assert.equal(input.mouse.logicalX, 640);
+      assert.equal(input.mouse.logicalY, 360);
+      assert.equal(input.mouse.down, true);
+      assert.equal(input.mouse.justClicked, true);
+
+      input.endFrame();
+      assert.equal(input.mouse.justClicked, false);
+
+      // Blur clears all held keys & mouse down
+      winHandlers.keydown({ code: 'KeyA', preventDefault: () => {} });
+      winHandlers.blur();
+      assert.equal(input.isDown(['KeyA']), false);
+      assert.equal(input.mouse.down, false);
+
+      input.destroy();
+    } finally {
+      globalThis.window = prevWin;
+      globalThis.document = prevDoc;
+    }
+  });
 });
