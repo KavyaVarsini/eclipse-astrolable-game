@@ -50,11 +50,11 @@ Target Additional Commits: 22 (minimum 5-minute interval between consecutive com
 - **Next eligible commit time:** `2026-12-22 18:42:43 +0530`
 
 ### Additional Commit 5
-- **Commit hash:** (pending commit)
+- **Commit hash:** `86e53a3`
 - **Commit message:** `test: Validate core gameplay mechanics`
 - **Feature tested:** Core gameplay loop — Star-Chart Fragment collection, Telescope bearing observation, Optical Mirror rotation (`E` snap & `Q`/`R`), Sub-Astrolabe & Main Astrolabe calibration, and Control Beacon prerequisite gating.
 - **Issues identified:** (1) Standing beside `sub_astrolabe` in Act 3 did not allow `Q`/`R` ring rotation outside the modal (`nearbyInteractable.kind === 'astrolabe'` only). (2) `validateActiveAstrolabe()` emitted completion burst particles at `astrolabePos` even when solving `subAstrolabe`.
 - **Fixes applied:** Updated `src/engine/game.js` to support `Q`/`R` rotation for both `astrolabe` and `sub_astrolabe` and emit burst particles at `subAstrolabePos` when solving `subAstrolabe`; added `tests/coreGameplay.test.js`.
 - **Testing result:** Passed (`npm test`: 38/38 tests passing across 15 suites).
-- **Actual commit timestamp:** (pending commit)
-- **Next eligible commit time:** (pending commit)
+- **Actual commit timestamp:** `2026-12-22 18:42:52 +0530`
+- **Next eligible commit time:** `2026-12-22 18:47:52 +0530`
