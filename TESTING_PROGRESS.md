@@ -30,11 +30,21 @@ Target Additional Commits: 22 (minimum 5-minute interval between consecutive com
 - **Next eligible commit time:** `2026-12-09 18:54:30 +0530`
 
 ### Additional Commit 3
-- **Commit hash:** (pending commit)
+- **Commit hash:** `88bf53a`
 - **Commit message:** `test: Validate main menu functionality`
 - **Feature tested:** All Main Menu and Pause Menu navigation transitions (`Begin Expedition`, `Select Observatory`, `How to Play`, `Audio & Settings`, level card selection, `Enter Observatory`, HUD Pause, Pause -> How/Settings/Main Menu, and settings synchronization).
 - **Issues identified:** (1) `Begin Expedition` (`#btn-play`) read an initial startup snapshot of `save.unlockedLevel` rather than refreshing from `loadSaveData()`. (2) `showMainMenu()` closed result modals (`dialogPause`, `dialogComplete`, `dialogGameover`, `dialogVictory`) but did not ensure `dialogLevels`, `dialogHow`, or `dialogSettings` were closed if open during a menu reset.
 - **Fixes applied:** Updated `showMainMenu()` in `src/main.js` to also close `dialogLevels`, `dialogHow`, and `dialogSettings` when open; refreshed `save = loadSaveData()` on `#btn-play` click; added `tests/menu.test.js` covering all menu, settings, and pause screen/state transitions.
 - **Testing result:** Passed (`npm test`: 34/34 tests passing across 13 suites).
+- **Actual commit timestamp:** `2026-12-09 19:06:43 +0530`
+- **Next eligible commit time:** `2026-12-09 19:11:43 +0530`
+
+### Additional Commit 4
+- **Commit hash:** (pending commit)
+- **Commit message:** `test: Verify game progression and selection controls`
+- **Feature tested:** Level selection grid (`#dialog-levels`), `getLevelById`, `recordLevelCompletion` progression unlocking, best score/star preservation on replay, and Act 4 completion flag.
+- **Issues identified:** No functional bugs found in `populateLevelGrid()` or `recordLevelCompletion()`; added dedicated unit tests for level lookup fallback, unlock progression, and replay score/star preservation.
+- **Fixes applied:** Added `tests/levelSelection.test.js` covering all 4 levels, invalid-id fallback, unlock progression, and replay high-score/star preservation.
+- **Testing result:** Passed (`npm test`).
 - **Actual commit timestamp:** (pending commit)
 - **Next eligible commit time:** (pending commit)
