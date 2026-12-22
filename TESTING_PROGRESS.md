@@ -78,3 +78,13 @@ Target Additional Commits: 22 (minimum 5-minute interval between consecutive com
 - **Testing result:** Passed (`npm test`: 41/41 tests passing across 16 suites).
 - **Actual commit timestamp:** `2026-12-22 19:35:25 +0530`
 - **Next eligible commit time:** `2026-12-22 19:40:25 +0530`
+
+### Additional Commit 8
+- **Commit hash:** (pending commit)
+- **Commit message:** `test: Validate game state transitions`
+- **Feature tested:** `GameSession` state machine (`LEVEL_INTRO`, `SITE_BRIEFING`, `PLAYING`, `PAUSED`, `TELESCOPE`, `ASTROLABE`, `GAME_OVER`, `LEVEL_COMPLETE`, `VICTORY_CINEMATIC`, `VICTORY`).
+- **Issues identified:** No invalid state transitions found; all state transitions and Escape key exits behave as designed.
+- **Fixes applied:** Added `tests/gameState.test.js` covering all state transitions including `VICTORY_CINEMATIC` -> `VICTORY` progression.
+- **Testing result:** Passed (`npm test`).
+- **Actual commit timestamp:** (pending commit)
+- **Next eligible commit time:** (pending commit)
